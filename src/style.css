@@ -68,7 +68,8 @@ img.pixel { image-rendering: pixelated; }
   background: var(--band); color: var(--band-ink);
 }
 .top a, .top button { color: var(--band-ink); }
-.wordmark { font-family: Fredoka, sans-serif; font-size: 22px; text-decoration: none; padding: 8px 0; }
+.wordmark { display: inline-flex; align-items: center; gap: 10px; font-family: Fredoka, sans-serif; font-size: 22px; text-decoration: none; padding: 6px 0; }
+.wordmark img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--band-ink); }
 .top nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
 .top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; text-decoration: none; font-weight: 700; font-size: 15px; }
 .top nav a:hover { text-decoration: underline; }
@@ -82,7 +83,13 @@ img.pixel { image-rendering: pixelated; }
 
 /* Portada */
 .intro { background: var(--band); color: var(--band-ink); padding: 24px var(--side) 56px; }
-.intro__inner { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
+.intro__inner { display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: center; }
+/* ficha del detective: datos reales sacados de la lista de proyectos */
+.badge { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; padding: 16px 20px; border: 2px dashed #F7F1E388; border-radius: 10px; min-width: 260px; }
+.badge dt { font-size: 14px; font-weight: 700; opacity: .85; }
+.badge dd { margin: 0; font-family: Fredoka, sans-serif; font-size: 34px; line-height: 1.1; color: var(--duck); }
+.badge__wide { grid-column: 1 / -1; }
+.badge .badge__wide dd { font-family: Nunito, sans-serif; font-size: 17px; font-weight: 700; color: var(--band-ink); }
 .avatar { width: clamp(120px, 22vw, 220px); height: auto; border-radius: 50%; border: 4px solid var(--band-ink); }
 .intro h1 { font-size: clamp(44px, 8vw, 88px); color: var(--duck); }
 .bio { font-size: clamp(18px, 2.2vw, 22px); margin: 12px 0 16px; max-width: 40ch; }
@@ -92,8 +99,20 @@ img.pixel { image-rendering: pixelated; }
 /* Rastro de huellas */
 .trail { display: inline-flex; gap: 6px; margin-right: 14px; vertical-align: middle; color: var(--soft); }
 .foot { width: 12px; height: 12px; fill: currentColor; }
-.foot:nth-child(odd) { transform: translateY(5px) rotate(-12deg); }
-.foot:nth-child(even) { transform: translateY(-3px) rotate(12deg); }
+.trail .foot:nth-child(odd) { transform: translateY(5px) rotate(-12deg); }
+.trail .foot:nth-child(even) { transform: translateY(-3px) rotate(12deg); }
+/* rastro que cruza de un expediente al siguiente, alternando de lado como las filas */
+.walk { display: flex; justify-content: space-between; align-items: center; padding: 22px 10% 6px; color: var(--soft); }
+.walk .foot { width: 20px; height: 20px; transform: rotate(90deg) translateX(-8px); }
+.walk .foot:nth-child(even) { transform: rotate(90deg) translateX(8px); }
+.walk--back .foot { transform: rotate(-90deg) translateX(-8px); }
+.walk--back .foot:nth-child(even) { transform: rotate(-90deg) translateX(8px); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .walk .foot { opacity: 0; }
+  .js .walk.is-in .foot { animation: step .3s ease-out forwards; animation-delay: calc(var(--i) * 80ms); }
+  .js .walk--back.is-in .foot { animation-delay: calc((8 - var(--i)) * 80ms); }
+}
+@keyframes step { to { opacity: 1; } }
 
 /* Secciones */
 .section { padding: 64px var(--side) 24px; }
@@ -110,6 +129,23 @@ img.pixel { image-rendering: pixelated; }
 .case__lead { font-size: 19px; }
 .case__media img { border: 2px solid var(--ink); border-radius: 6px; }
 
+/* cada caso es una carpeta con su pestana; las capturas van dentro como fotos de prueba */
+.folder { position: relative; background: var(--folder); border: 2px solid var(--ink); border-radius: 0 10px 10px 10px; padding: 28px; margin-top: 40px; }
+.folder__tab {
+  position: absolute; left: -2px; bottom: 100%; margin: 0 0 -2px; padding: 6px 18px 4px;
+  background: var(--folder); border: 2px solid var(--ink); border-bottom: 0; border-radius: 10px 10px 0 0;
+  font-family: Fredoka, sans-serif; font-size: 16px; line-height: 1.4; color: var(--ink);
+}
+.evidence { position: relative; display: block; background: #FFFDF7; padding: 8px; box-shadow: 0 3px 0 #2B160833; transform: rotate(-1.2deg); }
+.case--flip .evidence, .gallery figure:nth-child(even) .evidence { transform: rotate(1.2deg); }
+.evidence img, .case__media.evidence img { border: 0; border-radius: 0; }
+/* celo amarillo pato sujetando la foto */
+.evidence::before { content: ""; position: absolute; top: -11px; left: 50%; width: 88px; height: 22px; margin-left: -44px; background: #FFD52ECC; transform: rotate(-4deg); z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .evidence { transition: transform .2s ease-out; }
+  a.evidence:hover, a.evidence:focus-visible, .case:hover .evidence { transform: rotate(0); }
+}
+
 .stamp {
   display: inline-block; padding: 1px 8px; border: 2px solid currentColor; border-radius: 4px;
   font-family: Fredoka, sans-serif; font-weight: 400; font-size: 14px; letter-spacing: .04em; text-transform: uppercase;
@@ -119,7 +155,7 @@ img.pixel { image-rendering: pixelated; }
 .stamp--dev { color: var(--wip); }
 
 .case--featured { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: center; }
-.case--row { display: grid; grid-template-columns: 5fr 7fr; gap: 28px; align-items: center; padding: 28px 0; border-top: 2px solid var(--line); }
+.case--row { display: grid; grid-template-columns: 5fr 7fr; gap: 32px; align-items: center; }
 .case--flip .case__media { order: 2; }
 .case--row .case__media > img, .case--open .case__media > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 /* foto recortada sin fondo: entera, sobre el color de carpeta */
@@ -136,8 +172,9 @@ img.pixel { image-rendering: pixelated; }
 .open { margin-top: 24px; }
 .open__intro { color: var(--soft); }
 .open__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-.case--open { border: 2px dashed var(--soft); border-radius: 8px; padding: 20px; background: var(--folder); }
-.case--open .case__media img { margin-bottom: 16px; }
+.case--open { border-style: dashed; border-color: var(--soft); padding: 22px; }
+.case--open .folder__tab { border-style: dashed; border-color: var(--soft); }
+.case--open .case__media { margin-bottom: 20px; }
 .case--open h3 { font-size: 28px; }
 
 /* Botones */
@@ -184,9 +221,11 @@ img.pixel { image-rendering: pixelated; }
 .gallery__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
 .gallery figure { margin: 0; }
 .gallery a { display: block; }
-.gallery img { border: 2px solid var(--ink); border-radius: 6px; width: 100%; }
-.gallery img.pixel { background: var(--folder); max-height: 360px; width: auto; margin: 0 auto; }
-.gallery figcaption { font-size: 15px; color: var(--soft); margin-top: 6px; }
+.gallery img { width: 100%; }
+.gallery__grid { padding-top: 12px; row-gap: 32px; }
+.gallery img.pixel { max-height: 360px; width: auto; margin: 0 auto; }
+.gallery figcaption { font-size: 15px; color: var(--soft); margin-top: 10px; }
+.gallery figcaption b { color: var(--ink); }
 .next { margin-top: 56px; padding-top: 24px; border-top: 2px solid var(--line); display: flex; align-items: center; flex-wrap: wrap; }
 .next a { font-family: Fredoka, sans-serif; font-size: 26px; color: var(--ink); display: inline-flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; min-height: 44px; }
 .next a span { font-family: Nunito, sans-serif; font-size: 16px; font-weight: 700; color: var(--soft); }
@@ -206,6 +245,9 @@ img.pixel { image-rendering: pixelated; }
   .project__body { grid-template-columns: 1fr; gap: 8px; }
   .facts { position: static; margin-bottom: 32px; }
   .how__cols { grid-template-columns: 1fr; gap: 16px; }
+  .intro__inner { grid-template-columns: auto 1fr; }
+  .badge { grid-column: 1 / -1; grid-template-columns: auto auto 1fr; min-width: 0; }
+  .badge__wide { grid-column: auto; }
 }
 /* Movil */
 @media (max-width: 640px) {
@@ -216,6 +258,12 @@ img.pixel { image-rendering: pixelated; }
   .intro { padding: 16px 16px 40px; }
   .intro__inner { grid-template-columns: 1fr; gap: 12px; }
   .avatar { width: 120px; }
+  .badge { grid-template-columns: 1fr 1fr; }
+  .badge__wide { grid-column: 1 / -1; }
+  .folder { padding: 18px; }
+  .walk { padding: 18px 4% 4px; }
+  .walk .foot:nth-child(n+7) { display: none; }
+  .wordmark img { width: 34px; height: 34px; }
   .section { padding-top: 44px; }
   .group { margin-top: 40px; }
   .case--row { grid-template-columns: 1fr; gap: 14px; }

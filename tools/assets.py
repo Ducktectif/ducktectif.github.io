@@ -79,6 +79,8 @@ def main():
     d = OUT / 'img'
     face.resize((512, 512), Image.LANCZOS).save(d / 'avatar.png', optimize=True)
     sizes['avatar.png'] = (512, 512)
+    face.resize((96, 96), Image.LANCZOS).save(d / 'avatar-sm.png', optimize=True)
+    sizes['avatar-sm.png'] = (96, 96)
     face.resize((180, 180), Image.LANCZOS).save(OUT / 'apple-touch-icon.png', optimize=True)
     small = face.resize((64, 64), Image.LANCZOS).convert('RGBA')
     mask = Image.new('L', (256, 256), 0)

@@ -4,6 +4,7 @@
 
 GITHUB = 'https://github.com/Ducktectif'
 CURSEFORGE = 'https://www.curseforge.com/members/ducktectif/projects'
+KOFI = 'https://ko-fi.com/ducktectif'
 SITE = 'https://ducktectif.github.io'
 
 UI = {
@@ -15,7 +16,9 @@ UI = {
         'nav_cases': 'Cases', 'nav_how': 'How I work',
         'theme': 'Switch between light and dark',
         'bio': 'I make small things with ducks in them: games, Android apps, desktop tools and a handmade ESP32 tamagotchi.',
-        'profile_github': 'GitHub profile', 'profile_curseforge': 'CurseForge',
+        'profile_github': 'GitHub profile', 'profile_curseforge': 'CurseForge', 'profile_kofi': 'Ko-fi',
+        'badge': 'Detective file', 'badge_closed': 'Closed cases', 'badge_open': 'Open cases',
+        'badge_spec': 'Specialty', 'badge_spec_val': 'Anything with a duck in it',
         'cases_title': 'Case files',
         'cases_intro': 'Every project gets a file. Open one to see what it does, how it is built and where to get it.',
         'solved': 'Closed cases', 'open': 'Open cases',
@@ -35,7 +38,7 @@ UI = {
             ('3D', 'Autodesk Fusion, Blender, a Bambu Lab P1S printer'),
         ],
         'back': 'All case files',
-        'facts': 'Facts', 'gallery': 'Gallery', 'next': 'Next case',
+        'facts': 'Facts', 'gallery': 'Evidence', 'exhibit': 'Exhibit', 'next': 'Next case',
         'footer': 'Made by ducktectif. The code of this site is on',
         'full_image': 'Open the full-size image',
         'no_images': 'No screenshots yet.',
@@ -48,7 +51,9 @@ UI = {
         'nav_cases': 'Casos', 'nav_how': 'Cómo trabajo',
         'theme': 'Cambiar entre claro y oscuro',
         'bio': 'Hago cosas pequeñas con patos dentro: juegos, apps de Android, programas de escritorio y un tamagotchi con ESP32.',
-        'profile_github': 'Perfil de GitHub', 'profile_curseforge': 'CurseForge',
+        'profile_github': 'Perfil de GitHub', 'profile_curseforge': 'CurseForge', 'profile_kofi': 'Ko-fi',
+        'badge': 'Ficha del detective', 'badge_closed': 'Casos cerrados', 'badge_open': 'Casos abiertos',
+        'badge_spec': 'Especialidad', 'badge_spec_val': 'Todo lo que lleve un pato',
         'cases_title': 'Expedientes',
         'cases_intro': 'Cada proyecto tiene su expediente. Ábrelo para ver qué hace, cómo está hecho y dónde conseguirlo.',
         'solved': 'Casos cerrados', 'open': 'Casos abiertos',
@@ -68,7 +73,7 @@ UI = {
             ('3D', 'Autodesk Fusion, Blender, una impresora Bambu Lab P1S'),
         ],
         'back': 'Todos los expedientes',
-        'facts': 'Ficha', 'gallery': 'Galería', 'next': 'Siguiente caso',
+        'facts': 'Ficha', 'gallery': 'Pruebas', 'exhibit': 'Prueba', 'next': 'Siguiente caso',
         'footer': 'Hecho por ducktectif. El código de esta web está en',
         'full_image': 'Abrir la imagen a tamaño completo',
         'no_images': 'Todavía no hay capturas.',

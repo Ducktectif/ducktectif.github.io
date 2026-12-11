@@ -10,4 +10,5 @@ Lectura: portfolio personal de desarrollador para reclutadores y curiosos, con l
 - **Letra:** Fredoka en títulos, redonda como el pato; Nunito en el texto. Las dos ya las usa DuckTape y se sirven desde la propia web.
 - **Motivo:** un rastro de huellas de pato en pixel art delante de cada título de sección. El detective sigue el rastro.
 - **Ritmo:** el caso destacado a todo el ancho, los cerrados en filas que alternan el lado de la imagen, los abiertos en fichas con borde discontinuo (carpeta sin cerrar).
-- **Movimiento:** solo cambios de color al pasar el ratón. Nada en bucle.
+- **Expedientes:** cada caso es una carpeta con pestaña ("Caso 02") y sus capturas van dentro como fotos de prueba sujetas con celo amarillo pato. En las fichas, la galería se llama "Pruebas".
+- **Movimiento:** cambios al pasar el ratón (la foto de prueba se endereza) y un rastro de huellas que se pinta paso a paso al llegar a él. Nada en bucle, y nada si el sistema pide menos animaciones.

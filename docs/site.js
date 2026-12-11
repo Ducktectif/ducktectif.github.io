@@ -14,3 +14,16 @@ document.querySelectorAll('.theme').forEach(function (btn) {
     sync();
   });
 });
+
+// Rastro de huellas: se va pintando paso a paso cuando entra en pantalla
+var walks = document.querySelectorAll('.walk');
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.6 });
+  walks.forEach(function (w) { io.observe(w); });
+} else {
+  walks.forEach(function (w) { w.classList.add('is-in'); });
+}

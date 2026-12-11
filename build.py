@@ -8,7 +8,7 @@ import json
 from html import escape
 from pathlib import Path
 
-from content import CURSEFORGE, GITHUB, PROJECTS, SITE, UI
+from content import CURSEFORGE, GITHUB, KOFI, PROJECTS, SITE, UI
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / 'docs'
@@ -28,6 +28,12 @@ SPRITE = (f'<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 def trail(n=3):
     feet = ''.join(f'<svg class="foot" viewBox="0 0 7 7"><use href="#foot"/></svg>' for _ in range(n))
     return f'<span class="trail" aria-hidden="true">{feet}</span>'
+
+
+def walk(n=9, back=False):
+    # rastro de huellas que cruza de un expediente al siguiente; site.js lo va pintando al verlo
+    feet = ''.join(f'<svg class="foot" viewBox="0 0 7 7" style="--i:{i}"><use href="#foot"/></svg>' for i in range(n))
+    return f'<div class="walk{" walk--back" if back else ""}" aria-hidden="true">{feet}</div>'
 
 
 def e(s):
@@ -99,14 +105,14 @@ def page(lang, title, description, path, main, prefix, other_href):
 <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png">
 <link rel="preload" href="{prefix}fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}style.css">
-<script>try{{var s=localStorage.getItem('theme');if(s)document.documentElement.dataset.theme=s}}catch(e){{}}</script>
+<script>document.documentElement.classList.add('js');try{{var s=localStorage.getItem('theme');if(s)document.documentElement.dataset.theme=s}}catch(e){{}}</script>
 <script src="{prefix}site.js" defer></script>
 </head>
 <body>
 {SPRITE}
 <a class="skip" href="#main">{e(t['skip'])}</a>
 <header class="top">
-  <a class="wordmark" href="{home}">ducktectif</a>
+  <a class="wordmark" href="{home}"><img src="{prefix}img/avatar-sm.png" alt="" width="40" height="40">ducktectif</a>
   <nav aria-label="{e(t['nav_cases'])}">
     <a href="{home}#cases">{e(t['nav_cases'])}</a>
     <a href="{home}#how">{e(t['nav_how'])}</a>
@@ -120,7 +126,7 @@ def page(lang, title, description, path, main, prefix, other_href):
 {main}
 </main>
 <footer class="foot-note">
-  <p>{e(t['footer'])} <a href="{REPO}">GitHub</a>.</p>
+  <p>{e(t['footer'])} <a href="{REPO}">GitHub</a>. <a href="{KOFI}">Ko-fi</a></p>
 </footer>
 </body>
 </html>
@@ -145,10 +151,11 @@ def home(lang):
     f = released[0]
     tf = f[lang]
     featured = f'''
-<article class="case case--featured">
-  <a class="case__media" href="{href(f)}" tabindex="-1" aria-hidden="true">{img_tag(f['image'], '', prefix, small=False, eager=True)}</a>
+<article class="case case--featured folder">
+  <p class="folder__tab">{label(f)}</p>
+  <a class="case__media evidence" href="{href(f)}" tabindex="-1" aria-hidden="true">{img_tag(f['image'], '', prefix, small=False, eager=True)}</a>
   <div class="case__text">
-    <p class="case__num">{label(f)} {stamp(f, t)}</p>
+    <p class="case__num">{stamp(f, t)}</p>
     <h3><a href="{href(f)}">{e(f['title'])}</a></h3>
     <p class="case__lead">{e(tf['summary'])}</p>
     <p>{e(tf['card'])}</p>
@@ -164,14 +171,17 @@ def home(lang):
         compact = p['image'].endswith('icon.png') or p['image'] in CUTOUTS
         if compact:
             flip += ' case--compact'
-            media = img_tag(p['image'], '', prefix, small=True)
+            ev = ''
         else:
-            media = img_tag(p['image'], '', prefix, small=True)
+            ev = ' evidence'
+        media = img_tag(p['image'], '', prefix, small=True)
+        rows.append(walk(back=bool(i % 2)))
         rows.append(f'''
-<article class="case case--row{flip}">
-  <a class="case__media" href="{href(p)}" tabindex="-1" aria-hidden="true">{media}</a>
+<article class="case case--row folder{flip}">
+  <p class="folder__tab">{label(p)}</p>
+  <a class="case__media{ev}" href="{href(p)}" tabindex="-1" aria-hidden="true">{media}</a>
   <div class="case__text">
-    <p class="case__num">{label(p)} {stamp(p, t)}</p>
+    <p class="case__num">{stamp(p, t)}</p>
     <h3><a href="{href(p)}">{e(p['title'])}</a></h3>
     <p>{e(tp['card'])}</p>
   </div>
@@ -180,14 +190,15 @@ def home(lang):
     opens = []
     for p in open_:
         tp = p[lang]
-        media = (f'<a class="case__media" href="{href(p)}" tabindex="-1" aria-hidden="true">{img_tag(p["image"], "", prefix, small=True)}</a>'
+        media = (f'<a class="case__media evidence" href="{href(p)}" tabindex="-1" aria-hidden="true">{img_tag(p["image"], "", prefix, small=True)}</a>'
                  if p['image'] else
                  f'<a class="case__media case__glyph" href="{href(p)}" tabindex="-1" aria-hidden="true"><span lang="ja">{p["glyph"]}</span></a>'
                  if p.get('glyph') else '')
         opens.append(f'''
-<article class="case case--open">
+<article class="case case--open folder">
+  <p class="folder__tab">{label(p)}</p>
   {media}
-  <p class="case__num">{label(p)} {stamp(p, t)}</p>
+  <p class="case__num">{stamp(p, t)}</p>
   <h3><a href="{href(p)}">{e(p['title'])}</a></h3>
   <p>{e(tp['card'])}</p>
 </article>''')
@@ -201,8 +212,13 @@ def home(lang):
     <div>
       <h1>ducktectif</h1>
       <p class="bio">{e(t['bio'])}</p>
-      <p class="intro__links"><a href="{GITHUB}">{e(t['profile_github'])}</a> <a href="{CURSEFORGE}">{e(t['profile_curseforge'])}</a></p>
+      <p class="intro__links"><a href="{GITHUB}">{e(t['profile_github'])}</a> <a href="{CURSEFORGE}">{e(t['profile_curseforge'])}</a> <a href="{KOFI}">{e(t['profile_kofi'])}</a></p>
     </div>
+    <dl class="badge" aria-label="{e(t['badge'])}">
+      <div><dt>{e(t['badge_closed'])}</dt><dd>{len(released)}</dd></div>
+      <div><dt>{e(t['badge_open'])}</dt><dd>{len(open_)}</dd></div>
+      <div class="badge__wide"><dt>{e(t['badge_spec'])}</dt><dd>{e(t['badge_spec_val'])}</dd></div>
+    </dl>
   </div>
 </section>
 <section id="cases" class="section">
@@ -213,6 +229,7 @@ def home(lang):
   {featured}
   <h3 class="group">{e(t['solved'])}</h3>
   <div class="rows">{''.join(rows)}</div>
+  {walk(back=len(released[1:]) % 2 == 1)}
   <div class="open">
     <h3 class="group">{e(t['open'])}</h3>
     <p class="open__intro">{e(t['open_intro'])}</p>
@@ -252,11 +269,12 @@ def project_page(p, lang):
     gallery = ''
     if p['gallery']:
         figs = []
-        for key, alt_en, alt_es in p['gallery']:
+        for n, (key, alt_en, alt_es) in enumerate(p['gallery'], 1):
             alt = alt_en if lang == 'en' else alt_es
             full = f'{prefix}{img_path(key)}'
-            figs.append(f'<figure><a href="{full}" aria-label="{e(t["full_image"])}: {e(alt)}">'
-                        f'{img_tag(key, alt, prefix, small=True)}</a><figcaption>{e(alt)}</figcaption></figure>')
+            figs.append(f'<figure><a class="evidence" href="{full}" aria-label="{e(t["full_image"])}: {e(alt)}">'
+                        f'{img_tag(key, alt, prefix, small=True)}</a>'
+                        f'<figcaption><b>{e(t["exhibit"])} {n}.</b> {e(alt)}</figcaption></figure>')
         gallery = f'<section class="gallery"><h2>{e(t["gallery"])}</h2><div class="gallery__grid">{"".join(figs)}</div></section>'
     main = f'''
 <article class="project">
