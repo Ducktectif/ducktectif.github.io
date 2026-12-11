@@ -30,12 +30,6 @@ def trail(n=3):
     return f'<span class="trail" aria-hidden="true">{feet}</span>'
 
 
-def walk(n=9, back=False):
-    # rastro de huellas que cruza de un expediente al siguiente; site.js lo va pintando al verlo
-    feet = ''.join(f'<svg class="foot" viewBox="0 0 7 7" style="--i:{i}"><use href="#foot"/></svg>' for i in range(n))
-    return f'<div class="walk{" walk--back" if back else ""}" aria-hidden="true">{feet}</div>'
-
-
 def e(s):
     return escape(s, quote=True)
 
@@ -67,8 +61,8 @@ def body_html(items):
     return '\n'.join(out)
 
 
-def stamp(p, t):
-    return f'<span class="stamp stamp--{p["status"]}">{e(t["status"][p["status"]])}</span>'
+def stamp(p, t, cls=''):
+    return f'<span class="stamp stamp--{p["status"]}{cls}">{e(t["status"][p["status"]])}</span>'
 
 
 def links_html(p, lang, cls='links'):
@@ -153,9 +147,9 @@ def home(lang):
     featured = f'''
 <article class="case case--featured folder">
   <p class="folder__tab">{label(f)}</p>
+  {stamp(f, t, ' stamp--big')}
   <a class="case__media evidence" href="{href(f)}" tabindex="-1" aria-hidden="true">{img_tag(f['image'], '', prefix, small=False, eager=True)}</a>
   <div class="case__text">
-    <p class="case__num">{stamp(f, t)}</p>
     <h3><a href="{href(f)}">{e(f['title'])}</a></h3>
     <p class="case__lead">{e(tf['summary'])}</p>
     <p>{e(tf['card'])}</p>
@@ -175,13 +169,12 @@ def home(lang):
         else:
             ev = ' evidence'
         media = img_tag(p['image'], '', prefix, small=True)
-        rows.append(walk(back=bool(i % 2)))
         rows.append(f'''
 <article class="case case--row folder{flip}">
   <p class="folder__tab">{label(p)}</p>
+  {stamp(p, t, ' stamp--big')}
   <a class="case__media{ev}" href="{href(p)}" tabindex="-1" aria-hidden="true">{media}</a>
   <div class="case__text">
-    <p class="case__num">{stamp(p, t)}</p>
     <h3><a href="{href(p)}">{e(p['title'])}</a></h3>
     <p>{e(tp['card'])}</p>
   </div>
@@ -195,13 +188,16 @@ def home(lang):
                  f'<a class="case__media case__glyph" href="{href(p)}" tabindex="-1" aria-hidden="true"><span lang="ja">{p["glyph"]}</span></a>'
                  if p.get('glyph') else '')
         opens.append(f'''
-<article class="case case--open folder">
-  <p class="folder__tab">{label(p)}</p>
+<article class="case pincard">
+  <span class="pin" aria-hidden="true"></span>
+  {stamp(p, t, ' stamp--big')}
+  <p class="pincard__label">{label(p)}</p>
   {media}
-  <p class="case__num">{stamp(p, t)}</p>
   <h3><a href="{href(p)}">{e(p['title'])}</a></h3>
   <p>{e(tp['card'])}</p>
 </article>''')
+    # tablon de corcho: las dos fichas abiertas y una nota en medio, unidas con hilo rojo (site.js)
+    board = opens[0] + f'<p class="note"><span class="pin" aria-hidden="true"></span>{e(t["board_note"])}</p>' + ''.join(opens[1:])
 
     tools = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in t['tools'])
     how = ''.join(f'<p>{e(x)}</p>' for x in t['how'])
@@ -222,6 +218,7 @@ def home(lang):
   </div>
 </section>
 <section id="cases" class="section">
+  <svg class="trailmap" aria-hidden="true"></svg>
   <div class="section__head">
     <h2>{trail()}{e(t['cases_title'])}</h2>
     <p>{e(t['cases_intro'])}</p>
@@ -229,16 +226,15 @@ def home(lang):
   {featured}
   <h3 class="group">{e(t['solved'])}</h3>
   <div class="rows">{''.join(rows)}</div>
-  {walk(back=len(released[1:]) % 2 == 1)}
   <div class="open">
     <h3 class="group">{e(t['open'])}</h3>
     <p class="open__intro">{e(t['open_intro'])}</p>
-    <div class="open__grid">{''.join(opens)}</div>
+    <div class="board"><svg class="threads" aria-hidden="true"></svg>{board}</div>
   </div>
 </section>
 <section id="how" class="section how">
   <h2>{trail()}{e(t['how_title'])}</h2>
-  <div class="how__cols">
+  <div class="how__cols indexcard">
     <div class="how__text">{how}</div>
     <div>
       <h3>{e(t['tools_title'])}</h3>

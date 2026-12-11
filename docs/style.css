@@ -66,7 +66,10 @@ img.pixel { image-rendering: pixelated; }
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 4px 16px; padding: 10px var(--side);
   background: var(--band); color: var(--band-ink);
+  position: sticky; top: 0; z-index: 20;
 }
+/* que los enlaces a #cases y #how no queden tapados por la cabecera fija */
+section[id] { scroll-margin-top: 72px; }
 .top a, .top button { color: var(--band-ink); }
 .wordmark { display: inline-flex; align-items: center; gap: 10px; font-family: Fredoka, sans-serif; font-size: 22px; text-decoration: none; padding: 6px 0; }
 .wordmark img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--band-ink); }
@@ -101,18 +104,7 @@ img.pixel { image-rendering: pixelated; }
 .foot { width: 12px; height: 12px; fill: currentColor; }
 .trail .foot:nth-child(odd) { transform: translateY(5px) rotate(-12deg); }
 .trail .foot:nth-child(even) { transform: translateY(-3px) rotate(12deg); }
-/* rastro que cruza de un expediente al siguiente, alternando de lado como las filas */
-.walk { display: flex; justify-content: space-between; align-items: center; padding: 22px 10% 6px; color: var(--soft); }
-.walk .foot { width: 20px; height: 20px; transform: rotate(90deg) translateX(-8px); }
-.walk .foot:nth-child(even) { transform: rotate(90deg) translateX(8px); }
-.walk--back .foot { transform: rotate(-90deg) translateX(-8px); }
-.walk--back .foot:nth-child(even) { transform: rotate(-90deg) translateX(8px); }
-@media (prefers-reduced-motion: no-preference) {
-  .js .walk .foot { opacity: 0; }
-  .js .walk.is-in .foot { animation: step .3s ease-out forwards; animation-delay: calc(var(--i) * 80ms); }
-  .js .walk--back.is-in .foot { animation-delay: calc((8 - var(--i)) * 80ms); }
-}
-@keyframes step { to { opacity: 1; } }
+
 
 /* Secciones */
 .section { padding: 64px var(--side) 24px; }
@@ -157,7 +149,7 @@ img.pixel { image-rendering: pixelated; }
 .case--featured { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: center; }
 .case--row { display: grid; grid-template-columns: 5fr 7fr; gap: 32px; align-items: center; }
 .case--flip .case__media { order: 2; }
-.case--row .case__media > img, .case--open .case__media > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.case--row .case__media > img, .pincard .case__media > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 /* foto recortada sin fondo: entera, sobre el color de carpeta */
 /* logo o foto sin fondo: a su tamano, sin recuadro, para que no quede espacio vacio */
 .case--compact { grid-template-columns: auto 1fr; }
@@ -171,11 +163,62 @@ img.pixel { image-rendering: pixelated; }
 
 .open { margin-top: 24px; }
 .open__intro { color: var(--soft); }
-.open__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-.case--open { border-style: dashed; border-color: var(--soft); padding: 22px; }
-.case--open .folder__tab { border-style: dashed; border-color: var(--soft); }
-.case--open .case__media { margin-bottom: 20px; }
-.case--open h3 { font-size: 28px; }
+/* --- Rastro de huellas: un camino que serpentea entre las carpetas (lo dibuja site.js) --- */
+#cases { position: relative; }
+.trailmap { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; color: var(--soft); }
+.trailmap .step { opacity: 0; transition: opacity .35s ease-out; }
+.trailmap .step.on { opacity: .9; }
+#cases > *:not(.trailmap) { position: relative; z-index: 1; }
+.rows .folder { margin-top: 110px; }
+
+/* --- Sello de goma: se estampa sobre la carpeta al llegar a ella --- */
+.stamp--big {
+  position: absolute; top: -14px; right: 18px; z-index: 3;
+  font-size: 20px; padding: 2px 12px; border-width: 3px; border-radius: 6px;
+  background: var(--folder); transform: rotate(-8deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .stamp--big { opacity: 0; }
+  .js .stamped .stamp--big { animation: slam .45s cubic-bezier(.2, 1.5, .4, 1) forwards; }
+  .js .stamped { animation: thud .25s .3s ease-out; }
+}
+@keyframes slam { 0% { opacity: 0; transform: scale(2.6) rotate(-20deg); } 60% { opacity: 1; } 100% { opacity: 1; transform: scale(1) rotate(-8deg); } }
+@keyframes thud { 30% { transform: translateY(3px); } 100% { transform: none; } }
+
+/* --- Casos abiertos: tablon de corcho con fichas clavadas e hilo rojo --- */
+.board {
+  position: relative; display: grid; grid-template-columns: 1fr 200px 1fr; gap: 40px; align-items: start;
+  padding: 48px 32px 40px; border-radius: 10px; border: 10px solid #7A4A2A;
+  background-color: #B98A5C;
+  background-image: radial-gradient(#8A5E3A 1px, transparent 1.5px), radial-gradient(#D2A77A 1px, transparent 1.5px);
+  background-size: 14px 14px, 22px 22px; background-position: 0 0, 7px 9px;
+}
+/* el hilo va por detras del papel y solo asoma entre ficha y ficha y en las chinchetas */
+.threads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+.pincard, .note { position: relative; z-index: 2; color: #2B1608; box-shadow: 0 4px 0 #2B160840; }
+.pincard { background: #FFFDF7; padding: 26px 22px 22px; transform: rotate(-1.5deg); }
+.pincard:last-child { transform: rotate(1.8deg); }
+.pincard .pincard__label { font-family: Fredoka, sans-serif; font-size: 16px; margin: 0 0 12px; color: #6B5444; }
+.pincard h3 a { color: #2B1608; }
+.pincard a { color: #8C2730; }
+.pincard .stamp--big { background: #FFFDF7; top: 14px; right: 14px; }
+.stamp--dev.stamp--big { color: #8A4B0E; }
+.note { background: #FFE57A; padding: 26px 18px 20px; margin-top: 90px; font-family: Fredoka, sans-serif; font-size: 18px; line-height: 1.35; transform: rotate(3deg); text-align: center; }
+.pin { position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; z-index: 3;
+  background: radial-gradient(circle at 35% 35%, #FF8A8A 0 3px, #C62828 4px); box-shadow: 0 2px 0 #2B160866; }
+.pincard .evidence { box-shadow: none; border: 1px solid #2B160822; }
+.pincard .case__glyph { background: #F7F1E3; color: #2B1608; border-color: #2B1608; }
+
+/* --- Como trabajo: ficha de papel rayado --- */
+.indexcard {
+  background-color: #FFFDF7; color: #2B1608; padding: 32px 36px 28px 64px; border-radius: 4px; box-shadow: 0 4px 0 #2B160833;
+  background-image: linear-gradient(90deg, transparent 44px, #E0454566 44px, #E0454566 46px, transparent 46px),
+    repeating-linear-gradient(transparent 0 31px, #8FD3F466 31px 32px);
+}
+.indexcard .tools dd { color: #6B5444; }
+.indexcard .tools div { border-color: #2B160822; }
+.pincard .case__media { margin-bottom: 16px; }
+.pincard h3 { font-size: 28px; }
 
 /* Botones */
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
@@ -245,6 +288,8 @@ img.pixel { image-rendering: pixelated; }
   .project__body { grid-template-columns: 1fr; gap: 8px; }
   .facts { position: static; margin-bottom: 32px; }
   .how__cols { grid-template-columns: 1fr; gap: 16px; }
+  .board { grid-template-columns: 1fr 1fr; }
+  .note { grid-column: 1 / -1; grid-row: 2; margin: 0 auto; max-width: 320px; }
   .intro__inner { grid-template-columns: auto 1fr; }
   .badge { grid-column: 1 / -1; grid-template-columns: auto auto 1fr; min-width: 0; }
   .badge__wide { grid-column: auto; }
@@ -261,8 +306,11 @@ img.pixel { image-rendering: pixelated; }
   .badge { grid-template-columns: 1fr 1fr; }
   .badge__wide { grid-column: 1 / -1; }
   .folder { padding: 18px; }
-  .walk { padding: 18px 4% 4px; }
-  .walk .foot:nth-child(n+7) { display: none; }
+  .board { grid-template-columns: 1fr; padding: 36px 16px 28px; border-width: 6px; gap: 36px; }
+  .note { margin: 0 24px; }
+  .rows .folder { margin-top: 90px; }
+  .stamp--big { font-size: 16px; right: 10px; }
+  .indexcard { padding: 24px 18px 20px 40px; background-image: linear-gradient(90deg, transparent 24px, #E0454566 24px, #E0454566 26px, transparent 26px), repeating-linear-gradient(transparent 0 31px, #8FD3F466 31px 32px); }
   .wordmark img { width: 34px; height: 34px; }
   .section { padding-top: 44px; }
   .group { margin-top: 40px; }
@@ -271,7 +319,6 @@ img.pixel { image-rendering: pixelated; }
   .case--compact, .case--compact.case--flip { grid-template-columns: 1fr; }
   .case--compact .case__media > img { height: 180px; }
   .case--compact .case__media > img[src*="icon"] { height: 120px; }
-  .open__grid { grid-template-columns: 1fr; }
   .case__lead { font-size: 17px; }
   .gallery__grid { grid-template-columns: 1fr; }
 }
