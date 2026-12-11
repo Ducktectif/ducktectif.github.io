@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamagotchi Duck edition · ducktectif</title>
+<meta name="description" content="Un tamagotchi de pato que diseñé, soldé, programé e imprimí en 3D desde cero, como regalo para un amigo que se va de Erasmus.">
+<link rel="canonical" href="https://ducktectif.github.io/es/projects/tamagotchi.html">
+<link rel="alternate" hreflang="en" href="https://ducktectif.github.io/projects/tamagotchi.html">
+<link rel="alternate" hreflang="es" href="https://ducktectif.github.io/es/projects/tamagotchi.html">
+<meta property="og:title" content="Tamagotchi Duck edition · ducktectif">
+<meta property="og:description" content="Un tamagotchi de pato que diseñé, soldé, programé e imprimí en 3D desde cero, como regalo para un amigo que se va de Erasmus.">
+<meta property="og:image" content="https://ducktectif.github.io/img/avatar.png">
+<meta name="theme-color" content="#262C4A">
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.dataset.theme=s}catch(e){}</script>
+<script src="../../site.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="foot" viewBox="0 0 7 7"><rect x="0" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></symbol></svg>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <a class="wordmark" href="../../es/index.html">ducktectif</a>
+  <nav aria-label="Casos">
+    <a href="../../es/index.html#cases">Casos</a>
+    <a href="../../es/index.html#how">Cómo trabajo</a>
+    <a href="../../projects/tamagotchi.html" hreflang="en" lang="en">English</a>
+    <button class="theme" type="button" aria-label="Cambiar entre claro y oscuro" title="Cambiar entre claro y oscuro">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 2v10a5 5 0 0 1 0-10z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+
+<article class="project">
+  <p class="crumb"><a href="../index.html#cases">Todos los expedientes</a></p>
+  <header class="project__head">
+    <p class="case__num">Caso 02 <span class="stamp stamp--built">Entregado</span></p>
+    <h1>Tamagotchi Duck edition</h1>
+    <p class="case__lead">Un tamagotchi de pato que diseñé, soldé, programé e imprimí en 3D desde cero, como regalo para un amigo que se va de Erasmus.</p>
+    <p class="links"><a class="btn" href="https://github.com/Ducktectif/Tamagotchi-Duck-edition-firmware">El firmware en GitHub</a></p>
+  </header>
+  <figure class="hero"><img class=" cutout" src="../../img/tamagotchi/pato.webp" alt="" width="694" height="1021" loading="eager" decoding="async"></figure>
+  <div class="project__body">
+    <div class="project__text"><section><h2>Qué hace</h2><p>El pato nace de un huevo, crece, come, se ducha, duerme de noche y nunca muere. Gana monedas con los minijuegos y cuidándolo bien, y con ellas compra comida y ropa. Además lleva un pomodoro para estudiar, un despertador, recordatorios de exámenes y 58 logros.</p>
+<p>Minijuegos: correr, saltar de plataforma en plataforma, pesca en el hielo, un juego de ritmo, mates de teleco, geografía, preguntas, cruzar la calle y un casino. Aparte, el ajedrez.</p></section><section><h2>Hardware</h2><p>Todo va soldado en dos placas perforadas apiladas: abajo el ESP32 y el zumbador, arriba la pantalla, y los cuatro botones en una plaquita bajo la pantalla. La carcasa la diseñé en Fusion alrededor de las placas ya montadas, y las patas de la base en Blender.</p>
+<ul><li>ESP32 con WiFi, donde corre todo el juego.</li><li>Pantalla a color ILI9341 de 2,4&quot;, 240×320, que comparte el bus SPI con una microSD.</li><li>Cuatro botones que despiertan al ESP32 del reposo y un zumbador pasivo para la música.</li><li>Batería LiPo de 1200 mAh con carga por USB-C e interruptor.</li></ul></section><section><h2>Lo que más me gusta</h2><ul><li>Ajedrez sin internet: un motor en C escrito para la placa, que busca en los dos núcleos, con una red neuronal pequeña entrenada con posiciones evaluadas por Stockfish. Empieza en unos 1300 de Elo y se adapta a cómo juegas.</li><li>Sabe dónde está: escanea las WiFi cercanas para saber la ciudad y el tiempo, y pone la hora por NTP. Solo guarda la posición redondeada a 1 km.</li><li>Se actualiza por WiFi desde un repositorio de GitHub, comprueba cada archivo con MD5 y, si algo falla a medias, sigue con la versión que tenía.</li><li>El mismo código compila para Windows, con la pantalla en una ventana y los botones en el teclado, para probar sin la placa.</li></ul></section><section><h2>Problemas que tuve que resolver</h2><ul><li>La SD montaba al azar. Antes de tocar soldaduras escribí órdenes de diagnóstico por el puerto serie. Era el cable USB-C, que daba mala corriente.</li><li>El esquema no era lo soldado: un botón y el zumbador estaban en otros pines. Medí cada pin desde el firmware y corregí la configuración, no los cables.</li><li>Un mal contacto reiniciaba la pantalla sin aviso, así que el firmware le reenvía la configuración cada 10 segundos.</li><li>La pantalla parpadeaba al buscar por WiFi. Sospeché de los picos de corriente de la radio y bajé la potencia de emisión en esas consultas.</li></ul></section><section><h2>Cómo lo hice</h2><p>Entre el 28 de noviembre y el 11 de diciembre de 2026: diseño del juego, pruebas en protoboard, soldadura, carcasa, impresión y firmware, unas 26.000 líneas de C++ con PlatformIO y LovyanGFX.</p></section></div>
+    <aside class="facts" aria-labelledby="facts-tamagotchi">
+      <h2 id="facts-tamagotchi">Ficha</h2>
+      <dl><div><dt>Placa</dt><dd>ESP32</dd></div><div><dt>Firmware</dt><dd>C++, PlatformIO, LovyanGFX</dd></div><div><dt>Carcasa</dt><dd>Fusion, Blender, PLA</dd></div><div><dt>Unidades</dt><dd>Una, ya entregada</dd></div><div><dt>Año</dt><dd>2026</dd></div></dl>
+    </aside>
+  </div>
+  <section class="gallery"><h2>Galería</h2><div class="gallery__grid"><figure><a href="../../img/tamagotchi/montaje.webp" aria-label="Abrir la imagen a tamaño completo: Las dos placas apiladas antes de meterlas en la carcasa"><img class="" src="../../img/tamagotchi/montaje-sm.webp" alt="Las dos placas apiladas antes de meterlas en la carcasa" width="760" height="612" loading="lazy" decoding="async"></a><figcaption>Las dos placas apiladas antes de meterlas en la carcasa</figcaption></figure><figure><a href="../../img/tamagotchi/carcasa.webp" aria-label="Abrir la imagen a tamaño completo: Render de la carcasa en forma de huevo con su base de patas"><img class="" src="../../img/tamagotchi/carcasa-sm.webp" alt="Render de la carcasa en forma de huevo con su base de patas" width="630" height="790" loading="lazy" decoding="async"></a><figcaption>Render de la carcasa en forma de huevo con su base de patas</figcaption></figure><figure><a href="../../img/tamagotchi/casa.png" aria-label="Abrir la imagen a tamaño completo: La casa"><img class=" pixel" src="../../img/tamagotchi/casa.png" alt="La casa" width="480" height="640" loading="lazy" decoding="async"></a><figcaption>La casa</figcaption></figure><figure><a href="../../img/tamagotchi/ajedrez.png" aria-label="Abrir la imagen a tamaño completo: Ajedrez contra el motor propio"><img class=" pixel" src="../../img/tamagotchi/ajedrez.png" alt="Ajedrez contra el motor propio" width="480" height="640" loading="lazy" decoding="async"></a><figcaption>Ajedrez contra el motor propio</figcaption></figure><figure><a href="../../img/tamagotchi/corre.png" aria-label="Abrir la imagen a tamaño completo: Corre pato, un minijuego de correr"><img class=" pixel" src="../../img/tamagotchi/corre.png" alt="Corre pato, un minijuego de correr" width="480" height="640" loading="lazy" decoding="async"></a><figcaption>Corre pato, un minijuego de correr</figcaption></figure><figure><a href="../../img/tamagotchi/concierto.png" aria-label="Abrir la imagen a tamaño completo: Concierto, un juego de ritmo con el zumbador"><img class=" pixel" src="../../img/tamagotchi/concierto.png" alt="Concierto, un juego de ritmo con el zumbador" width="480" height="640" loading="lazy" decoding="async"></a><figcaption>Concierto, un juego de ritmo con el zumbador</figcaption></figure><figure><a href="../../img/tamagotchi/pesca.png" aria-label="Abrir la imagen a tamaño completo: Pesca en el hielo"><img class=" pixel" src="../../img/tamagotchi/pesca.png" alt="Pesca en el hielo" width="480" height="640" loading="lazy" decoding="async"></a><figcaption>Pesca en el hielo</figcaption></figure><figure><a href="../../img/tamagotchi/mates.png" aria-label="Abrir la imagen a tamaño completo: Mates de teleco"><img class=" pixel" src="../../img/tamagotchi/mates.png" alt="Mates de teleco" width="480" height="640" loading="lazy" decoding="async"></a><figcaption>Mates de teleco</figcaption></figure></div></section>
+  <nav class="next" aria-label="Siguiente caso">
+    <span class="trail" aria-hidden="true"><svg class="foot" viewBox="0 0 7 7"><use href="#foot"/></svg><svg class="foot" viewBox="0 0 7 7"><use href="#foot"/></svg><svg class="foot" viewBox="0 0 7 7"><use href="#foot"/></svg></span><a href="dealers-roulette.html"><span>Siguiente caso</span> The Dealer&#x27;s Roulette</a>
+  </nav>
+</article>
+</main>
+<footer class="foot-note">
+  <p>Hecho por ducktectif. El código de esta web está en <a href="https://github.com/Ducktectif/ducktectif.github.io">GitHub</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamagotchi Duck edition · ducktectif</title>
+<meta name="description" content="A duck tamagotchi I designed, soldered, programmed and 3D printed from scratch, as a present for a friend leaving on Erasmus.">
+<link rel="canonical" href="https://ducktectif.github.io/projects/tamagotchi.html">
+<link rel="alternate" hreflang="en" href="https://ducktectif.github.io/projects/tamagotchi.html">
+<link rel="alternate" hreflang="es" href="https://ducktectif.github.io/es/projects/tamagotchi.html">
+<meta property="og:title" content="Tamagotchi Duck edition · ducktectif">
+<meta property="og:description" content="A duck tamagotchi I designed, soldered, programmed and 3D printed from scratch, as a present for a friend leaving on Erasmus.">
+<meta property="og:image" content="https://ducktectif.github.io/img/avatar.png">
+<meta name="theme-color" content="#262C4A">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.dataset.theme=s}catch(e){}</script>
+<script src="../site.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="foot" viewBox="0 0 7 7"><rect x="0" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">ducktectif</a>
+  <nav aria-label="Cases">
+    <a href="../index.html#cases">Cases</a>
+    <a href="../index.html#how">How I work</a>
+    <a href="../es/projects/tamagotchi.html" hreflang="es" lang="es">Español</a>
+    <button class="theme" type="button" aria-label="Switch between light and dark" title="Switch between light and dark">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 2v10a5 5 0 0 1 0-10z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+
+<article class="project">
+  <p class="crumb"><a href="../index.html#cases">All case files</a></p>
+  <header class="project__head">
+    <p class="case__num">Case 02 <span class="stamp stamp--built">Delivered</span></p>
+    <h1>Tamagotchi Duck edition</h1>
+    <p class="case__lead">A duck tamagotchi I designed, soldered, programmed and 3D printed from scratch, as a present for a friend leaving on Erasmus.</p>
+    <p class="links"><a class="btn" href="https://github.com/Ducktectif/Tamagotchi-Duck-edition-firmware">Firmware on GitHub</a></p>
+  </header>
+  <figure class="hero"><img class=" cutout" src="../img/tamagotchi/pato.webp" alt="" width="694" height="1021" loading="eager" decoding="async"></figure>
+  <div class="project__body">
+    <div class="project__text"><section><h2>What it does</h2><p>The duck hatches from an egg, grows, eats, showers, sleeps at night and never dies. It earns coins in the minigames and by being looked after, and spends them on food and clothes. It also has a pomodoro timer for studying, an alarm clock, exam reminders and 58 achievements.</p>
+<p>Minigames: a runner, a platform jumper, ice fishing, a rhythm game, telecom maths, geography, trivia, cross the road and a casino. Plus chess.</p></section><section><h2>Hardware</h2><p>Everything is soldered on two stacked perfboards: the ESP32 and the buzzer below, the screen on top, the four buttons on a small board under the screen. I designed the case in Fusion around the finished boards, and the webbed feet of the stand in Blender.</p>
+<ul><li>ESP32 with WiFi, where the whole game runs.</li><li>2.4&quot; ILI9341 colour screen, 240×320, sharing the SPI bus with a microSD card.</li><li>Four buttons that wake the ESP32 from sleep, and a passive buzzer for music.</li><li>1200 mAh LiPo battery with USB-C charging and a power switch.</li></ul></section><section><h2>The parts I am proudest of</h2><ul><li>Chess with no internet: an engine in C written for the board, searching on both cores, with a small neural network trained on positions evaluated by Stockfish. It starts around 1300 Elo and adapts to how you play.</li><li>It knows where it is: it scans nearby WiFi networks to get the city and the weather, and sets the clock by NTP. It only keeps the position rounded to 1 km.</li><li>Updates over WiFi from a GitHub repository, checking every file with MD5 and keeping the old version if anything fails halfway.</li><li>The same code also compiles for Windows, with the screen in a window and the buttons on the keyboard, to test without the board.</li></ul></section><section><h2>Problems I had to solve</h2><ul><li>The SD card mounted at random. Before touching any solder I wrote serial diagnostic commands. It was the USB-C cable giving bad current.</li><li>The schematic was not what I had soldered: a button and the buzzer were on other pins. I measured each pin from the firmware and fixed the configuration, not the wires.</li><li>A loose contact reset the screen without warning, so the firmware now resends its configuration every 10 seconds.</li><li>The screen flickered during WiFi lookups. Suspecting current spikes from the radio, I lowered the transmit power for those requests.</li></ul></section><section><h2>How I made it</h2><p>Between 28 November and 11 December 2026: game design, breadboard tests, soldering, case, printing and firmware, about 26,000 lines of C++ with PlatformIO and LovyanGFX.</p></section></div>
+    <aside class="facts" aria-labelledby="facts-tamagotchi">
+      <h2 id="facts-tamagotchi">Facts</h2>
+      <dl><div><dt>Board</dt><dd>ESP32</dd></div><div><dt>Firmware</dt><dd>C++, PlatformIO, LovyanGFX</dd></div><div><dt>Case</dt><dd>Fusion, Blender, PLA</dd></div><div><dt>Units</dt><dd>One, already delivered</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
+    </aside>
+  </div>
+  <section class="gallery"><h2>Gallery</h2><div class="gallery__grid"><figure><a href="../img/tamagotchi/montaje.webp" aria-label="Open the full-size image: The two stacked perfboards before going into the case"><img class="" src="../img/tamagotchi/montaje-sm.webp" alt="The two stacked perfboards before going into the case" width="760" height="612" loading="lazy" decoding="async"></a><figcaption>The two stacked perfboards before going into the case</figcaption></figure><figure><a href="../img/tamagotchi/carcasa.webp" aria-label="Open the full-size image: Render of the egg-shaped case with its webbed-feet stand"><img class="" src="../img/tamagotchi/carcasa-sm.webp" alt="Render of the egg-shaped case with its webbed-feet stand" width="630" height="790" loading="lazy" decoding="async"></a><figcaption>Render of the egg-shaped case with its webbed-feet stand</figcaption></figure><figure><a href="../img/tamagotchi/casa.png" aria-label="Open the full-size image: Home screen"><img class=" pixel" src="../img/tamagotchi/casa.png" alt="Home screen" width="480" height="640" loading="lazy" decoding="async"></a><figcaption>Home screen</figcaption></figure><figure><a href="../img/tamagotchi/ajedrez.png" aria-label="Open the full-size image: Chess against the built-in engine"><img class=" pixel" src="../img/tamagotchi/ajedrez.png" alt="Chess against the built-in engine" width="480" height="640" loading="lazy" decoding="async"></a><figcaption>Chess against the built-in engine</figcaption></figure><figure><a href="../img/tamagotchi/corre.png" aria-label="Open the full-size image: Corre pato, a runner minigame"><img class=" pixel" src="../img/tamagotchi/corre.png" alt="Corre pato, a runner minigame" width="480" height="640" loading="lazy" decoding="async"></a><figcaption>Corre pato, a runner minigame</figcaption></figure><figure><a href="../img/tamagotchi/concierto.png" aria-label="Open the full-size image: Concierto, a rhythm game played on the buzzer"><img class=" pixel" src="../img/tamagotchi/concierto.png" alt="Concierto, a rhythm game played on the buzzer" width="480" height="640" loading="lazy" decoding="async"></a><figcaption>Concierto, a rhythm game played on the buzzer</figcaption></figure><figure><a href="../img/tamagotchi/pesca.png" aria-label="Open the full-size image: Ice fishing"><img class=" pixel" src="../img/tamagotchi/pesca.png" alt="Ice fishing" width="480" height="640" loading="lazy" decoding="async"></a><figcaption>Ice fishing</figcaption></figure><figure><a href="../img/tamagotchi/mates.png" aria-label="Open the full-size image: Telecom maths quiz"><img class=" pixel" src="../img/tamagotchi/mates.png" alt="Telecom maths quiz" width="480" height="640" loading="lazy" decoding="async"></a><figcaption>Telecom maths quiz</figcaption></figure></div></section>
+  <nav class="next" aria-label="Next case">
+    <span class="trail" aria-hidden="true"><svg class="foot" viewBox="0 0 7 7"><use href="#foot"/></svg><svg class="foot" viewBox="0 0 7 7"><use href="#foot"/></svg><svg class="foot" viewBox="0 0 7 7"><use href="#foot"/></svg></span><a href="dealers-roulette.html"><span>Next case</span> The Dealer&#x27;s Roulette</a>
+  </nav>
+</article>
+</main>
+<footer class="foot-note">
+  <p>Made by ducktectif. The code of this site is on <a href="https://github.com/Ducktectif/ducktectif.github.io">GitHub</a>.</p>
+</footer>
+</body>
+</html>

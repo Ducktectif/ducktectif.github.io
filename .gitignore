@@ -1,0 +1,3 @@
+# fotos y capturas originales: solo se publica lo que genera tools/assets.py en docs/
+raw/
+__pycache__/

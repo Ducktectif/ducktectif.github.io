@@ -1,0 +1,302 @@
+"""Genera la web en docs/ a partir de content.py.
+
+Uso: python build.py
+docs/ es lo que publica GitHub Pages. La version en ingles va en la raiz y la
+espanola en docs/es/.
+"""
+import json
+from html import escape
+from pathlib import Path
+
+from content import CURSEFORGE, GITHUB, PROJECTS, SITE, UI
+
+ROOT = Path(__file__).resolve().parent
+DOCS = ROOT / 'docs'
+SIZES = json.loads((ROOT / 'tools' / 'sizes.json').read_text())
+REPO = 'https://github.com/Ducktectif/ducktectif.github.io'
+# fotos sin fondo, que se ensenan enteras sobre el color de carpeta
+CUTOUTS = {'tamagotchi/pato'}
+
+# Huella de pato en pixel art (7x7), el motivo de la web: el detective sigue el rastro.
+FOOT = ''.join(f'<rect x="{x}" y="{y}" width="1" height="1"/>' for x, y in [
+    (0, 0), (3, 0), (6, 0), (0, 1), (3, 1), (6, 1), (0, 2), (1, 2), (2, 2), (3, 2), (4, 2), (5, 2), (6, 2),
+    (1, 3), (2, 3), (3, 3), (4, 3), (5, 3), (2, 4), (3, 4), (4, 4), (3, 5), (3, 6)])
+SPRITE = (f'<svg width="0" height="0" style="position:absolute" aria-hidden="true">'
+          f'<symbol id="foot" viewBox="0 0 7 7">{FOOT}</symbol></svg>')
+
+
+def trail(n=3):
+    feet = ''.join(f'<svg class="foot" viewBox="0 0 7 7"><use href="#foot"/></svg>' for _ in range(n))
+    return f'<span class="trail" aria-hidden="true">{feet}</span>'
+
+
+def e(s):
+    return escape(s, quote=True)
+
+
+def img_path(key, small=False):
+    if key.endswith('.png'):
+        return f'img/{key}'
+    return f'img/{key}{"-sm" if small else ""}.webp'
+
+
+def img_tag(key, alt, prefix, small=False, cls='', eager=False):
+    path = img_path(key, small)
+    w, h = SIZES[path[4:]]
+    pixel = ' pixel' if key.startswith('tamagotchi/') and key.endswith('.png') else ''
+    if key in CUTOUTS:
+        pixel += ' cutout'
+    load = 'eager' if eager else 'lazy'
+    return (f'<img class="{cls}{pixel}" src="{prefix}{path}" alt="{e(alt)}" width="{w}" height="{h}" '
+            f'loading="{load}" decoding="async">')
+
+
+def body_html(items):
+    out = []
+    for it in items:
+        if isinstance(it, list):
+            out.append('<ul>' + ''.join(f'<li>{e(x)}</li>' for x in it) + '</ul>')
+        else:
+            out.append(f'<p>{e(it)}</p>')
+    return '\n'.join(out)
+
+
+def stamp(p, t):
+    return f'<span class="stamp stamp--{p["status"]}">{e(t["status"][p["status"]])}</span>'
+
+
+def links_html(p, lang, cls='links'):
+    if not p['links']:
+        return ''
+    out = []
+    for url, label, primary in p['links']:
+        c = 'btn btn--primary' if primary else 'btn'
+        out.append(f'<a class="{c}" href="{e(url)}">{e(label[lang])}</a>')
+    return f'<p class="{cls}">' + ''.join(out) + '</p>'
+
+
+def page(lang, title, description, path, main, prefix, other_href):
+    t = UI[lang]
+    canonical = SITE + ('/es/' if lang == 'es' else '/') + path
+    alt_en = SITE + '/' + path
+    alt_es = SITE + '/es/' + path
+    home = f'{prefix}{"es/" if lang == "es" else ""}index.html'
+    return f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(description)}">
+<link rel="canonical" href="{canonical}">
+<link rel="alternate" hreflang="en" href="{alt_en}">
+<link rel="alternate" hreflang="es" href="{alt_es}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:image" content="{SITE}/img/avatar.png">
+<meta name="theme-color" content="#262C4A">
+<link rel="icon" href="{prefix}favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png">
+<link rel="preload" href="{prefix}fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{prefix}style.css">
+<script>try{{var s=localStorage.getItem('theme');if(s)document.documentElement.dataset.theme=s}}catch(e){{}}</script>
+<script src="{prefix}site.js" defer></script>
+</head>
+<body>
+{SPRITE}
+<a class="skip" href="#main">{e(t['skip'])}</a>
+<header class="top">
+  <a class="wordmark" href="{home}">ducktectif</a>
+  <nav aria-label="{e(t['nav_cases'])}">
+    <a href="{home}#cases">{e(t['nav_cases'])}</a>
+    <a href="{home}#how">{e(t['nav_how'])}</a>
+    <a href="{other_href}" hreflang="{t['other']}" lang="{t['other']}">{e(t['other_label'])}</a>
+    <button class="theme" type="button" aria-label="{e(t['theme'])}" title="{e(t['theme'])}">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 2v10a5 5 0 0 1 0-10z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+{main}
+</main>
+<footer class="foot-note">
+  <p>{e(t['footer'])} <a href="{REPO}">GitHub</a>.</p>
+</footer>
+</body>
+</html>
+'''
+
+
+def home(lang):
+    t = UI[lang]
+    prefix = '../' if lang == 'es' else ''
+    cases = []
+    released = [p for p in PROJECTS if p['status'] != 'dev']
+    open_ = [p for p in PROJECTS if p['status'] == 'dev']
+    num = {p['slug']: i + 1 for i, p in enumerate(PROJECTS)}
+
+    def href(p):
+        return f'projects/{p["slug"]}.html'
+
+    def label(p):
+        return f'{t["case"]} {num[p["slug"]]:02d}'
+
+    # caso destacado: el primero, a todo el ancho
+    f = released[0]
+    tf = f[lang]
+    featured = f'''
+<article class="case case--featured">
+  <a class="case__media" href="{href(f)}" tabindex="-1" aria-hidden="true">{img_tag(f['image'], '', prefix, small=False, eager=True)}</a>
+  <div class="case__text">
+    <p class="case__num">{label(f)} {stamp(f, t)}</p>
+    <h3><a href="{href(f)}">{e(f['title'])}</a></h3>
+    <p class="case__lead">{e(tf['summary'])}</p>
+    <p>{e(tf['card'])}</p>
+    {links_html(f, lang)}
+  </div>
+</article>'''
+
+    rows = []
+    for i, p in enumerate(released[1:]):
+        tp = p[lang]
+        flip = ' case--flip' if i % 2 else ''
+        if p['image'] and p['image'].endswith('icon.png'):
+            media = f'<span class="case__icon">{img_tag(p["image"], "", prefix)}</span>'
+        else:
+            media = img_tag(p['image'], '', prefix, small=True)
+        rows.append(f'''
+<article class="case case--row{flip}">
+  <a class="case__media" href="{href(p)}" tabindex="-1" aria-hidden="true">{media}</a>
+  <div class="case__text">
+    <p class="case__num">{label(p)} {stamp(p, t)}</p>
+    <h3><a href="{href(p)}">{e(p['title'])}</a></h3>
+    <p>{e(tp['card'])}</p>
+  </div>
+</article>''')
+
+    opens = []
+    for p in open_:
+        tp = p[lang]
+        media = (f'<a class="case__media" href="{href(p)}" tabindex="-1" aria-hidden="true">{img_tag(p["image"], "", prefix, small=True)}</a>'
+                 if p['image'] else
+                 f'<a class="case__media case__glyph" href="{href(p)}" tabindex="-1" aria-hidden="true"><span lang="ja">{p["glyph"]}</span></a>'
+                 if p.get('glyph') else '')
+        opens.append(f'''
+<article class="case case--open">
+  {media}
+  <p class="case__num">{label(p)} {stamp(p, t)}</p>
+  <h3><a href="{href(p)}">{e(p['title'])}</a></h3>
+  <p>{e(tp['card'])}</p>
+</article>''')
+
+    tools = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in t['tools'])
+    how = ''.join(f'<p>{e(x)}</p>' for x in t['how'])
+    main = f'''
+<section class="intro">
+  <div class="intro__inner">
+    <img class="avatar" src="{prefix}img/avatar.png" alt="" width="512" height="512">
+    <div>
+      <h1>ducktectif</h1>
+      <p class="bio">{e(t['bio'])}</p>
+      <p class="intro__links"><a href="{GITHUB}">{e(t['profile_github'])}</a> <a href="{CURSEFORGE}">{e(t['profile_curseforge'])}</a></p>
+    </div>
+  </div>
+</section>
+<section id="cases" class="section">
+  <div class="section__head">
+    <h2>{trail()}{e(t['cases_title'])}</h2>
+    <p>{e(t['cases_intro'])}</p>
+  </div>
+  {featured}
+  <h3 class="group">{e(t['solved'])}</h3>
+  <div class="rows">{''.join(rows)}</div>
+  <div class="open">
+    <h3 class="group">{e(t['open'])}</h3>
+    <p class="open__intro">{e(t['open_intro'])}</p>
+    <div class="open__grid">{''.join(opens)}</div>
+  </div>
+</section>
+<section id="how" class="section how">
+  <h2>{trail()}{e(t['how_title'])}</h2>
+  <div class="how__cols">
+    <div class="how__text">{how}</div>
+    <div>
+      <h3>{e(t['tools_title'])}</h3>
+      <dl class="tools">{tools}</dl>
+    </div>
+  </div>
+</section>'''
+    other = f'{"../" if lang == "es" else "es/"}index.html'
+    return page(lang, t['title'], t['description'], '', main, prefix, other)
+
+
+def project_page(p, lang):
+    t = UI[lang]
+    tp = p[lang]
+    prefix = '../../' if lang == 'es' else '../'
+    i = PROJECTS.index(p)
+    nxt = PROJECTS[(i + 1) % len(PROJECTS)]
+    home_href = '../index.html'
+    hero = ''
+    if p['hero']:
+        hero = f'<figure class="hero">{img_tag(p["hero"], "", prefix, eager=True)}</figure>'
+    elif p.get('glyph'):
+        hero = f'<figure class="hero hero--icon case__glyph" aria-hidden="true"><span lang="ja">{p["glyph"]}</span></figure>'
+    elif p['image']:
+        hero = f'<figure class="hero hero--icon">{img_tag(p["image"], "", prefix, eager=True)}</figure>'
+    sections = ''.join(f'<section><h2>{e(h)}</h2>{body_html(items)}</section>' for h, items in tp['sections'])
+    facts = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in tp['facts'])
+    gallery = ''
+    if p['gallery']:
+        figs = []
+        for key, alt_en, alt_es in p['gallery']:
+            alt = alt_en if lang == 'en' else alt_es
+            full = f'{prefix}{img_path(key)}'
+            figs.append(f'<figure><a href="{full}" aria-label="{e(t["full_image"])}: {e(alt)}">'
+                        f'{img_tag(key, alt, prefix, small=True)}</a><figcaption>{e(alt)}</figcaption></figure>')
+        gallery = f'<section class="gallery"><h2>{e(t["gallery"])}</h2><div class="gallery__grid">{"".join(figs)}</div></section>'
+    main = f'''
+<article class="project">
+  <p class="crumb"><a href="{home_href}#cases">{e(t['back'])}</a></p>
+  <header class="project__head">
+    <p class="case__num">{t['case']} {i + 1:02d} {stamp(p, t)}</p>
+    <h1>{e(p['title'])}</h1>
+    <p class="case__lead">{e(tp['summary'])}</p>
+    {links_html(p, lang)}
+  </header>
+  {hero}
+  <div class="project__body">
+    <div class="project__text">{sections}</div>
+    <aside class="facts" aria-labelledby="facts-{p['slug']}">
+      <h2 id="facts-{p['slug']}">{e(t['facts'])}</h2>
+      <dl>{facts}<div><dt>{'Year' if lang == 'en' else 'Año'}</dt><dd>{p['year']}</dd></div></dl>
+    </aside>
+  </div>
+  {gallery}
+  <nav class="next" aria-label="{e(t['next'])}">
+    {trail()}<a href="{nxt['slug']}.html"><span>{e(t['next'])}</span> {e(nxt['title'])}</a>
+  </nav>
+</article>'''
+    other = f'../../projects/{p["slug"]}.html' if lang == 'es' else f'../es/projects/{p["slug"]}.html'
+    return page(lang, f'{p["title"]} · ducktectif', tp['summary'], f'projects/{p["slug"]}.html', main, prefix, other)
+
+
+def main():
+    for lang in ('en', 'es'):
+        base = DOCS if lang == 'en' else DOCS / 'es'
+        (base / 'projects').mkdir(parents=True, exist_ok=True)
+        (base / 'index.html').write_text(home(lang), encoding='utf-8')
+        for p in PROJECTS:
+            (base / 'projects' / f'{p["slug"]}.html').write_text(project_page(p, lang), encoding='utf-8')
+    for name in ('style.css', 'site.js'):
+        (DOCS / name).write_text((ROOT / 'src' / name).read_text(encoding='utf-8'), encoding='utf-8')
+    (DOCS / '.nojekyll').write_text('')
+    urls = ['/', '/es/'] + [f'/projects/{p["slug"]}.html' for p in PROJECTS] + [f'/es/projects/{p["slug"]}.html' for p in PROJECTS]
+    (DOCS / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                      + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+    (DOCS / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
+    print('docs/ generado')
+
+
+if __name__ == '__main__':
+    main()

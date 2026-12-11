@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duckguessr · ducktectif</title>
+<meta name="description" content="GeoGuessr, pero en un casino. Un juego de geografía gratis para Windows, para jugar con amigos en red local.">
+<link rel="canonical" href="https://ducktectif.github.io/es/projects/duckguessr.html">
+<link rel="alternate" hreflang="en" href="https://ducktectif.github.io/projects/duckguessr.html">
+<link rel="alternate" hreflang="es" href="https://ducktectif.github.io/es/projects/duckguessr.html">
+<meta property="og:title" content="Duckguessr · ducktectif">
+<meta property="og:description" content="GeoGuessr, pero en un casino. Un juego de geografía gratis para Windows, para jugar con amigos en red local.">
+<meta property="og:image" content="https://ducktectif.github.io/img/avatar.png">
+<meta name="theme-color" content="#262C4A">
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.dataset.theme=s}catch(e){}</script>
+<script src="../../site.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="foot" viewBox="0 0 7 7"><rect x="0" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></symbol></svg>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <a class="wordmark" href="../../es/index.html">ducktectif</a>
+  <nav aria-label="Casos">
+    <a href="../../es/index.html#cases">Casos</a>
+    <a href="../../es/index.html#how">Cómo trabajo</a>
+    <a href="../../projects/duckguessr.html" hreflang="en" lang="en">English</a>
+    <button class="theme" type="button" aria-label="Cambiar entre claro y oscuro" title="Cambiar entre claro y oscuro">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 2v10a5 5 0 0 1 0-10z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+
+<article class="project">
+  <p class="crumb"><a href="../index.html#cases">Todos los expedientes</a></p>
+  <header class="project__head">
+    <p class="case__num">Caso 01 <span class="stamp stamp--released">Publicado</span></p>
+    <h1>Duckguessr</h1>
+    <p class="case__lead">GeoGuessr, pero en un casino. Un juego de geografía gratis para Windows, para jugar con amigos en red local.</p>
+    <p class="links"><a class="btn btn--primary" href="https://github.com/Ducktectif/duckguessr-releases/releases/latest">Descargar para Windows</a><a class="btn" href="https://github.com/Ducktectif/duckguessr-releases">Verlo en GitHub</a></p>
+  </header>
+  <figure class="hero"><img class="" src="../../img/duckguessr/guess.webp" alt="" width="1280" height="720" loading="eager" decoding="async"></figure>
+  <div class="project__body">
+    <div class="project__text"><section><h2>Qué hace</h2><p>Apareces en algún punto de Street View, pones tu pin en el mapa y gana la ronda quien se acerca más. La diferencia de puntos se resta de la vida del rival, como en un duelo.</p>
+<p>Luego entra el dueño del casino. Antes de cada ronda una ruleta reparte premios, y en los modos difíciles también castiga: Street View boca abajo, la imagen pixelada, el mapa en blanco. Los castigos se acumulan, hay eventos que intercambian la vida de todos y el último modo es una partida contra el dueño en su propia mesa, con la ruleta trucada.</p>
+<ul><li>1v1, 2v2, todos contra todos y un modo de un jugador para practicar.</li><li>Encuentra solo a los demás jugadores de tu red, o se conecta por IP. Probado también con programas de LAN virtual para jugar desde casas distintas.</li><li>Chat de grupo con emotes, lista de amigos, perfiles y logros.</li><li>En un 1v1, cuando ya has apostado, puedes ver jugar a tu rival en directo.</li><li>En inglés y en español, el dueño incluido. Se actualiza solo.</li></ul></section><section><h2>Cómo está hecho</h2><p>Es una app de escritorio en tres partes: la interfaz en Next.js y Tailwind, Electron para el instalador y las actualizaciones, y un servidor local en Go que va dentro de la app, así que no hay que instalar Docker ni bases de datos. Una pequeña extensión de navegador adapta Street View al juego.</p>
+<p>Partí del código abierto de GeoDuels (AGPL-3.0), un juego online tipo GeoGuessr, y lo convertí en un juego de red local con sus propios modos de casino.</p></section></div>
+    <aside class="facts" aria-labelledby="facts-duckguessr">
+      <h2 id="facts-duckguessr">Ficha</h2>
+      <dl><div><dt>Plataforma</dt><dd>Windows 10 y 11</dd></div><div><dt>Hecho con</dt><dd>Next.js, Tailwind, Electron, Go</dd></div><div><dt>Año</dt><dd>2026</dd></div></dl>
+    </aside>
+  </div>
+  <section class="gallery"><h2>Galería</h2><div class="gallery__grid"><figure><a href="../../img/duckguessr/wheel.webp" aria-label="Abrir la imagen a tamaño completo: La ruleta del casino antes de una ronda"><img class="" src="../../img/duckguessr/wheel-sm.webp" alt="La ruleta del casino antes de una ronda" width="760" height="428" loading="lazy" decoding="async"></a><figcaption>La ruleta del casino antes de una ronda</figcaption></figure><figure><a href="../../img/duckguessr/upside-down.webp" aria-label="Abrir la imagen a tamaño completo: Un castigo: Street View boca abajo"><img class="" src="../../img/duckguessr/upside-down-sm.webp" alt="Un castigo: Street View boca abajo" width="760" height="428" loading="lazy" decoding="async"></a><figcaption>Un castigo: Street View boca abajo</figcaption></figure><figure><a href="../../img/duckguessr/victory.webp" aria-label="Abrir la imagen a tamaño completo: Pantalla de victoria"><img class="" src="../../img/duckguessr/victory-sm.webp" alt="Pantalla de victoria" width="760" height="428" loading="lazy" decoding="async"></a><figcaption>Pantalla de victoria</figcaption></figure></div></section>
+  <nav class="next" aria-label="Siguiente caso">
+    <span class="trail" aria-hidden="true"><svg class="foot" viewBox="0 0 7 7"><use href="#foot"/></svg><svg class="foot" viewBox="0 0 7 7"><use href="#foot"/></svg><svg class="foot" viewBox="0 0 7 7"><use href="#foot"/></svg></span><a href="tamagotchi.html"><span>Siguiente caso</span> Tamagotchi Duck edition</a>
+  </nav>
+</article>
+</main>
+<footer class="foot-note">
+  <p>Hecho por ducktectif. El código de esta web está en <a href="https://github.com/Ducktectif/ducktectif.github.io">GitHub</a>.</p>
+</footer>
+</body>
+</html>

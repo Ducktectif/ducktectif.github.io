@@ -1,0 +1,202 @@
+{
+ "duckguessr/hero.webp": [
+  1280,
+  512
+ ],
+ "duckguessr/hero-sm.webp": [
+  760,
+  304
+ ],
+ "duckguessr/guess.webp": [
+  1280,
+  720
+ ],
+ "duckguessr/guess-sm.webp": [
+  760,
+  428
+ ],
+ "duckguessr/wheel.webp": [
+  1280,
+  720
+ ],
+ "duckguessr/wheel-sm.webp": [
+  760,
+  428
+ ],
+ "duckguessr/upside-down.webp": [
+  1280,
+  720
+ ],
+ "duckguessr/upside-down-sm.webp": [
+  760,
+  428
+ ],
+ "duckguessr/victory.webp": [
+  1280,
+  720
+ ],
+ "duckguessr/victory-sm.webp": [
+  760,
+  428
+ ],
+ "duckpad/controller.webp": [
+  1600,
+  900
+ ],
+ "duckpad/controller-sm.webp": [
+  760,
+  428
+ ],
+ "duckpad/editor.webp": [
+  1600,
+  900
+ ],
+ "duckpad/editor-sm.webp": [
+  760,
+  428
+ ],
+ "duckpad/home.webp": [
+  1080,
+  1920
+ ],
+ "duckpad/home-sm.webp": [
+  760,
+  1351
+ ],
+ "duckpad/portrait.webp": [
+  1080,
+  1920
+ ],
+ "duckpad/portrait-sm.webp": [
+  760,
+  1351
+ ],
+ "duckpad/icon.png": [
+  256,
+  256
+ ],
+ "ducktape/app.webp": [
+  776,
+  859
+ ],
+ "ducktape/app-sm.webp": [
+  760,
+  841
+ ],
+ "tamagotchi/pato.webp": [
+  694,
+  1021
+ ],
+ "tamagotchi/pato-sm.webp": [
+  694,
+  1021
+ ],
+ "tamagotchi/montaje.webp": [
+  1100,
+  886
+ ],
+ "tamagotchi/montaje-sm.webp": [
+  760,
+  612
+ ],
+ "tamagotchi/carcasa.webp": [
+  630,
+  790
+ ],
+ "tamagotchi/carcasa-sm.webp": [
+  630,
+  790
+ ],
+ "tamagotchi/casa.png": [
+  480,
+  640
+ ],
+ "tamagotchi/ajedrez.png": [
+  480,
+  640
+ ],
+ "tamagotchi/corre.png": [
+  480,
+  640
+ ],
+ "tamagotchi/concierto.png": [
+  480,
+  640
+ ],
+ "tamagotchi/pesca.png": [
+  480,
+  640
+ ],
+ "tamagotchi/mates.png": [
+  480,
+  640
+ ],
+ "roulette/wheel.webp": [
+  1600,
+  900
+ ],
+ "roulette/wheel-sm.webp": [
+  760,
+  428
+ ],
+ "roulette/mlg.webp": [
+  1600,
+  900
+ ],
+ "roulette/mlg-sm.webp": [
+  760,
+  428
+ ],
+ "roulette/mini.webp": [
+  1600,
+  900
+ ],
+ "roulette/mini-sm.webp": [
+  760,
+  428
+ ],
+ "roulette/plague.webp": [
+  1600,
+  900
+ ],
+ "roulette/plague-sm.webp": [
+  760,
+  428
+ ],
+ "roulette/keeps.webp": [
+  1600,
+  900
+ ],
+ "roulette/keeps-sm.webp": [
+  760,
+  428
+ ],
+ "roulette/death.webp": [
+  1600,
+  900
+ ],
+ "roulette/death-sm.webp": [
+  760,
+  428
+ ],
+ "roulette/dragon.webp": [
+  1600,
+  900
+ ],
+ "roulette/dragon-sm.webp": [
+  760,
+  428
+ ],
+ "roulette/book.webp": [
+  1600,
+  900
+ ],
+ "roulette/book-sm.webp": [
+  760,
+  428
+ ],
+ "avatar.png": [
+  512,
+  512
+ ]
+}

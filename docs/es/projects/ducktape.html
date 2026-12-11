@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DuckTape · ducktectif</title>
+<meta name="description" content="Descarga el audio o el vídeo de enlaces de YouTube. Se instala con un clic y se actualiza sola.">
+<link rel="canonical" href="https://ducktectif.github.io/es/projects/ducktape.html">
+<link rel="alternate" hreflang="en" href="https://ducktectif.github.io/projects/ducktape.html">
+<link rel="alternate" hreflang="es" href="https://ducktectif.github.io/es/projects/ducktape.html">
+<meta property="og:title" content="DuckTape · ducktectif">
+<meta property="og:description" content="Descarga el audio o el vídeo de enlaces de YouTube. Se instala con un clic y se actualiza sola.">
+<meta property="og:image" content="https://ducktectif.github.io/img/avatar.png">
+<meta name="theme-color" content="#262C4A">
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.dataset.theme=s}catch(e){}</script>
+<script src="../../site.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="foot" viewBox="0 0 7 7"><rect x="0" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></symbol></svg>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <a class="wordmark" href="../../es/index.html">ducktectif</a>
+  <nav aria-label="Casos">
+    <a href="../../es/index.html#cases">Casos</a>
+    <a href="../../es/index.html#how">Cómo trabajo</a>
+    <a href="../../projects/ducktape.html" hreflang="en" lang="en">English</a>
+    <button class="theme" type="button" aria-label="Cambiar entre claro y oscuro" title="Cambiar entre claro y oscuro">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 2v10a5 5 0 0 1 0-10z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+
+<article class="project">
+  <p class="crumb"><a href="../index.html#cases">Todos los expedientes</a></p>
+  <header class="project__head">
+    <p class="case__num">Caso 04 <span class="stamp stamp--released">Publicado</span></p>
+    <h1>DuckTape</h1>
+    <p class="case__lead">Descarga el audio o el vídeo de enlaces de YouTube. Se instala con un clic y se actualiza sola.</p>
+    <p class="links"><a class="btn btn--primary" href="https://github.com/Ducktectif/ducktape/releases/latest">Descargar para Windows</a><a class="btn" href="https://github.com/Ducktectif/ducktape">Verlo en GitHub</a></p>
+  </header>
+  <figure class="hero"><img class="" src="../../img/ducktape/app.webp" alt="" width="776" height="859" loading="eager" decoding="async"></figure>
+  <div class="project__body">
+    <div class="project__text"><section><h2>Qué hace</h2><p>Pegas uno o varios enlaces, eliges carpeta y pulsas Descargar. El audio sale en MP3, M4A, WAV o FLAC, y el vídeo en MP4. Se instala solo para tu usuario, sin permisos de administrador, y no hace falta tener nada instalado antes.</p>
+<p>Cuando YouTube cambia algo, las descargas pueden dejar de funcionar. DuckTape actualiza la pieza que habla con YouTube cada vez que se abre, así que normalmente basta con cerrarla y volver a abrirla.</p>
+<ul><li>La primera vez descarga sus componentes (yt-dlp, ffmpeg y deno).</li><li>Actualiza yt-dlp cada vez que se abre y deno cada dos semanas.</li><li>Si hay una versión nueva de DuckTape en GitHub, la descarga y la instala en cuanto no haya descargas en marcha, y se vuelve a abrir.</li><li>Si las descargas fallan siempre, el botón Reparar componentes lo vuelve a descargar todo.</li></ul></section><section><h2>Cómo está hecha</h2><p>Python con CustomTkinter para la ventana, empaquetado con PyInstaller e instalado con Inno Setup. La app compara su versión con la última release de GitHub y busca el instalador adjunto, así que publicar una release basta para actualizar todas las copias.</p></section></div>
+    <aside class="facts" aria-labelledby="facts-ducktape">
+      <h2 id="facts-ducktape">Ficha</h2>
+      <dl><div><dt>Plataforma</dt><dd>Windows</dd></div><div><dt>Hecha con</dt><dd>Python, CustomTkinter</dd></div><div><dt>Instalador</dt><dd>PyInstaller, Inno Setup</dd></div><div><dt>Año</dt><dd>2026</dd></div></dl>
+    </aside>
+  </div>
+  
+  <nav class="next" aria-label="Siguiente caso">
+    <span class="trail" aria-hidden="true"><svg class="foot" viewBox="0 0 7 7"><use href="#foot"/></svg><svg class="foot" viewBox="0 0 7 7"><use href="#foot"/></svg><svg class="foot" viewBox="0 0 7 7"><use href="#foot"/></svg></span><a href="duckpad.html"><span>Siguiente caso</span> DuckPad</a>
+  </nav>
+</article>
+</main>
+<footer class="foot-note">
+  <p>Hecho por ducktectif. El código de esta web está en <a href="https://github.com/Ducktectif/ducktectif.github.io">GitHub</a>.</p>
+</footer>
+</body>
+</html>
