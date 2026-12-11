@@ -94,7 +94,7 @@ def page(lang, title, description, path, main, prefix, other_href):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:image" content="{SITE}/img/avatar.png">
-<meta name="theme-color" content="#262C4A">
+<meta name="theme-color" content="#6E1F26">
 <link rel="icon" href="{prefix}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png">
 <link rel="preload" href="{prefix}fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>

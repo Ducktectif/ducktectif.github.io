@@ -1,5 +1,5 @@
 /* Direccion en DESIGN.md: expedientes de un pato detective.
-   Papel de carpeta de fondo, tinta marron del contorno del pixel art, azul noche del avatar
+   Papel de carpeta de fondo, tinta marron del contorno del pixel art, granate del avatar
    y un solo acento: el amarillo del pato, en el nombre de la portada y en el foco del tema oscuro. */
 
 @font-face { font-family: Fredoka; src: url(fonts/fredoka.woff2) format('woff2'); font-display: swap; }
@@ -13,25 +13,25 @@
   --ink: #2B1608;
   --soft: #6B5444;
   --line: #2B160833;
-  --band: #262C4A;
+  --band: #6E1F26;
   --band-ink: #F7F1E3;
   --duck: #FFD52E;
-  --link: #262C4A;
+  --link: #8C2730;
   --ok: #2E6B2C;
   --wip: #8A4B0E;
-  --focus: #262C4A;
+  --focus: #8C2730;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme=light]) {
     color-scheme: dark;
-    --paper: #1B1F35; --folder: #262C4A; --ink: #F7F1E3; --soft: #C9C1AE; --line: #F7F1E333;
-    --band: #12152A; --link: #FFD52E; --ok: #7FCB6A; --wip: #F2B01E; --focus: #FFD52E;
+    --paper: #1F1514; --folder: #2E201D; --ink: #F7F1E3; --soft: #C9C1AE; --line: #F7F1E333;
+    --band: #160E0D; --link: #FFD52E; --ok: #7FCB6A; --wip: #F2B01E; --focus: #FFD52E;
   }
 }
 :root[data-theme=dark] {
   color-scheme: dark;
-  --paper: #1B1F35; --folder: #262C4A; --ink: #F7F1E3; --soft: #C9C1AE; --line: #F7F1E333;
-  --band: #12152A; --link: #FFD52E; --ok: #7FCB6A; --wip: #F2B01E; --focus: #FFD52E;
+  --paper: #1F1514; --folder: #2E201D; --ink: #F7F1E3; --soft: #C9C1AE; --line: #F7F1E333;
+  --band: #160E0D; --link: #FFD52E; --ok: #7FCB6A; --wip: #F2B01E; --focus: #FFD52E;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
