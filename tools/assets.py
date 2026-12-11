@@ -25,6 +25,7 @@ IMAGES = [
     ('duckpad', '03-controller-portrait.png', 'portrait', 'foto'),
     ('duckpad', 'icon-512.png', 'icon', 'icono'),
     ('ducktape', 'app.png', 'app', 'foto'),
+    ('ducktape', 'icon.png', 'icon', 'icono'),
     ('tamagotchi', 'pato-recorte.png', 'pato', 'recorte'),
     ('tamagotchi', 'foto-montaje.jpg', 'montaje', 'foto'),
     ('tamagotchi', 'render-patas.jpg', 'carcasa', 'foto'),

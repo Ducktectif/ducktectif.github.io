@@ -160,8 +160,11 @@ def home(lang):
     for i, p in enumerate(released[1:]):
         tp = p[lang]
         flip = ' case--flip' if i % 2 else ''
-        if p['image'] and p['image'].endswith('icon.png'):
-            media = f'<span class="case__icon">{img_tag(p["image"], "", prefix)}</span>'
+        # logos y fotos recortadas van a su tamano, sin recuadro alrededor
+        compact = p['image'].endswith('icon.png') or p['image'] in CUTOUTS
+        if compact:
+            flip += ' case--compact'
+            media = img_tag(p['image'], '', prefix, small=True)
         else:
             media = img_tag(p['image'], '', prefix, small=True)
         rows.append(f'''

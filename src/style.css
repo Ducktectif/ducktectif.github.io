@@ -120,13 +120,15 @@ img.pixel { image-rendering: pixelated; }
 .case--flip .case__media { order: 2; }
 .case--row .case__media > img, .case--open .case__media > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 /* foto recortada sin fondo: entera, sobre el color de carpeta */
-.case__media > img.cutout { object-fit: contain; object-position: center; background: var(--folder); padding: 12px; }
-.hero img.cutout { background: var(--folder); padding: 24px; }
+/* logo o foto sin fondo: a su tamano, sin recuadro, para que no quede espacio vacio */
+.case--compact { grid-template-columns: auto 1fr; }
+.case--compact.case--flip { grid-template-columns: 1fr auto; }
+.case--compact .case__media > img { width: auto; height: 240px; aspect-ratio: auto; border: 0; border-radius: 0; }
+.case--compact .case__media > img[src*="icon"] { height: 168px; border-radius: 28px; }
+.hero img.cutout { border: 0; border-radius: 0; max-height: min(70vh, 560px); }
 .case__glyph { display: grid; place-items: center; aspect-ratio: 16 / 10; margin-bottom: 16px; border: 2px solid var(--ink); border-radius: 6px; background: var(--paper); color: var(--ink); text-decoration: none; }
 .case__glyph span { font-size: clamp(72px, 10vw, 120px); line-height: 1; font-family: "Yu Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif; }
 .hero.case__glyph { aspect-ratio: auto; padding: 32px; margin-bottom: 0; }
-.case__icon { display: grid; place-items: center; background: var(--folder); border: 2px solid var(--ink); border-radius: 6px; aspect-ratio: 16 / 9; }
-.case__icon img { width: 112px; border: 0; }
 
 .open { margin-top: 24px; }
 .open__intro { color: var(--soft); }
@@ -209,6 +211,9 @@ img.pixel { image-rendering: pixelated; }
   .group { margin-top: 40px; }
   .case--row { grid-template-columns: 1fr; gap: 14px; }
   .case--flip .case__media { order: 0; }
+  .case--compact, .case--compact.case--flip { grid-template-columns: 1fr; }
+  .case--compact .case__media > img { height: 180px; }
+  .case--compact .case__media > img[src*="icon"] { height: 120px; }
   .open__grid { grid-template-columns: 1fr; }
   .case__lead { font-size: 17px; }
   .gallery__grid { grid-template-columns: 1fr; }

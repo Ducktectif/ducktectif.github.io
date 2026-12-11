@@ -274,7 +274,7 @@ PROJECTS = [
     },
     {
         'slug': 'ducktape', 'title': 'DuckTape', 'status': 'released', 'year': '2026',
-        'image': 'ducktape/app', 'hero': 'ducktape/app',
+        'image': 'ducktape/icon.png', 'hero': 'ducktape/app',
         'links': [
             ('https://github.com/Ducktectif/ducktape/releases/latest',
              {'en': 'Download for Windows', 'es': 'Descargar para Windows'}, True),
