@@ -35,17 +35,63 @@ function smooth(pts) {
   return d;
 }
 
-// ---- Rastro de huellas: baja por un lado de cada carpeta, cruza al otro por el hueco
-// (a veces dando una vuelta) y se va pintando a medida que bajas.
+// ---- Rastro de huellas: en cada hueco entre casos, un pato cruza de un lado a otro.
+// Paso irregular, pie izquierdo y derecho con la punta hacia fuera, alguna parada,
+// y las huellas mas viejas mas borradas. Se van pintando a medida que bajas.
 (function () {
   var sec = document.getElementById('cases');
   var svg = sec && sec.querySelector('.trailmap');
   if (!svg) return;
   var steps = [];
 
+  // aleatorio con semilla: el mismo rastro en cada visita y al cambiar el tamano
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
   function box(node, sr) {
     var r = node.getBoundingClientRect();
-    return { top: r.top - sr.top, bottom: r.bottom - sr.top, left: r.left - sr.left, right: r.right - sr.left };
+    return { top: r.top - sr.top, bottom: r.bottom - sr.top };
+  }
+
+  function foot(x, y, deg, size, left, fade) {
+    var t = 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + deg.toFixed(1) + ')' + (left ? ' scale(-1 1)' : '');
+    var u = el('use', { href: '#foot', x: -size / 2, y: -size / 2, width: size, height: size, 'class': 'step', transform: t });
+    u.style.setProperty('--o', fade.toFixed(2));
+    svg.appendChild(u);
+    steps.push({ y: y, node: u });
+  }
+
+  // entra por un lado, da unos pasos zigzagueando y se mete por debajo de la siguiente carpeta
+  function wander(r, W, x0, y0, x1, y1, size) {
+    var dx = x1 - x0, dy = y1 - y0, dist = Math.hypot(dx, dy);
+    var stride = size * 1.9, n = 0, x = x0, y = y0;
+    var phase = r() * 6.28, bend = (r() - 0.5) * 1.2;
+    var total = Math.max(3, Math.floor(dist / stride));
+    for (var k = 0; k < total; k++) {
+      var f = k / total;
+      // rumbo hacia el destino, torcido por una curva suave y un poco de despiste en cada paso
+      var a = Math.atan2(y1 - y, x1 - x) + Math.sin(phase + f * 4) * 0.45 * (1 - f) + bend * (1 - f) * 0.5 + (r() - 0.5) * 0.2;
+      var len = stride * (0.75 + r() * 0.5);
+      x += Math.cos(a) * len; y += Math.sin(a) * len;
+      var left = n % 2 === 0;
+      var side = (left ? -1 : 1) * size * 0.4;
+      var px = x - Math.sin(a) * side, py = y + Math.cos(a) * side;
+      var toe = (left ? -1 : 1) * (8 + r() * 10);
+      // las primeras huellas, mas viejas, mas borradas
+      foot(px, py, a * 180 / Math.PI + 90 + toe, size * (0.9 + r() * 0.2), left, 0.3 + 0.5 * f);
+      n++;
+      if (k > 2 && r() < 0.08) {
+        // se para un momento: junta el otro pie
+        foot(px + Math.sin(a) * side * 2, py - Math.cos(a) * side * 2, a * 180 / Math.PI + 90 - toe, size, !left, 0.3 + 0.5 * f);
+        n++;
+      }
+    }
   }
 
   function build() {
@@ -53,49 +99,22 @@ function smooth(pts) {
     steps = [];
     var sr = sec.getBoundingClientRect();
     var W = sr.width;
-    var side = parseFloat(getComputedStyle(sec).paddingLeft);
-    var L = Math.max(side / 2, 8), R = W - L;
-    var size = side < 40 ? 10 : 15;
+    var size = W < 700 ? 15 : 21;
     var folders = [].slice.call(sec.querySelectorAll('.case--featured, .rows .folder'));
-    var head = box(sec.querySelector('.section__head h2'), sr);
-    var board = sec.querySelector('.board');
-    if (!folders.length || !board) return;
-
-    var pts = [[head.left + 70, head.bottom + 6], [L, box(folders[0], sr).top - 30]];
-    folders.forEach(function (f, i) {
-      var b = box(f, sr);
-      var lane = i % 2 ? R : L, other = i % 2 ? L : R, dir = other > lane ? 1 : -1;
-      pts.push([lane, b.top + 30], [lane, (b.top + b.bottom) / 2], [lane, b.bottom - 20]);
-      var next = folders[i + 1];
-      var y = next ? box(next, sr).top - 75 : b.bottom + 40;
-      pts.push([lane + dir * 30, y]);
-      if (i % 2 === 1 || i === 0) {
-        // una vuelta en mitad del hueco, como un pato que se despista
-        var cx = W / 2, r = 18;
-        pts.push([cx - dir * 30, y], [cx + dir * r, y - r], [cx, y - 2 * r], [cx - dir * r, y - r], [cx + dir * 30, y]);
-      }
-      pts.push([other - dir * 30, y]);
-      if (!next) pts.push([other, y + 40], [other, box(board, sr).top - 20]);
-    });
-
-    var path = el('path', { d: smooth(pts), fill: 'none', stroke: 'none' });
-    svg.appendChild(path);
-    var total = path.getTotalLength();
-    for (var l = 0, n = 0; l < total - 2; l += size * 1.9, n++) {
-      var p = path.getPointAtLength(l), q = path.getPointAtLength(l + 1);
-      var a = Math.atan2(q.y - p.y, q.x - p.x);
-      var off = (n % 2 ? 1 : -1) * size * 0.4;
-      var x = p.x - Math.sin(a) * off, y2 = p.y + Math.cos(a) * off;
-      var use = el('use', { href: '#foot', x: -size / 2, y: -size / 2, width: size, height: size, 'class': 'step',
-        transform: 'translate(' + x.toFixed(1) + ' ' + y2.toFixed(1) + ') rotate(' + (a * 180 / Math.PI + 90).toFixed(1) + ')' });
-      svg.appendChild(use);
-      steps.push({ y: y2, node: use });
+    var r = rng(43);
+    // solo en uno de cada dos huecos, alternando el lado por el que entra
+    for (var i = 0; i < folders.length - 1; i += 2) {
+      var a = box(folders[i], sr), b = box(folders[i + 1], sr);
+      var fromLeft = (i / 2) % 2 === 0;
+      var x0 = fromLeft ? -size * 2 : W + size * 2;
+      var x1 = W * (fromLeft ? 0.28 + r() * 0.2 : 0.52 + r() * 0.2);
+      wander(r, W, x0, a.bottom + 20 + r() * 20, x1, b.top + 30, size);
     }
     reveal();
   }
 
   function reveal() {
-    var limit = calm ? Infinity : innerHeight * 0.8 - sec.getBoundingClientRect().top;
+    var limit = calm ? Infinity : innerHeight * 0.85 - sec.getBoundingClientRect().top;
     for (var i = 0; i < steps.length; i++) if (steps[i].y < limit) steps[i].node.classList.add('on');
   }
 

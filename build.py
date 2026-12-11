@@ -18,15 +18,16 @@ REPO = 'https://github.com/Ducktectif/ducktectif.github.io'
 CUTOUTS = {'tamagotchi/pato'}
 
 # Huella de pato en pixel art (7x7), el motivo de la web: el detective sigue el rastro.
-FOOT = ''.join(f'<rect x="{x}" y="{y}" width="1" height="1"/>' for x, y in [
-    (0, 0), (3, 0), (6, 0), (0, 1), (3, 1), (6, 1), (0, 2), (1, 2), (2, 2), (3, 2), (4, 2), (5, 2), (6, 2),
-    (1, 3), (2, 3), (3, 3), (4, 3), (5, 3), (2, 4), (3, 4), (4, 4), (3, 5), (3, 6)])
+# huella de pato: tres dedos separados que salen del talon y la membrana, mas clara, entre ellos
+FOOT = ('<path d="M10 19.5 3 6M10 19.5V1.8M10 19.5 17 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'
+        '<path d="M10 19.5 3 6Q6.6 9.6 10 7.2 13.4 9.6 17 6Z" fill="currentColor" opacity=".38"/>'
+        '<circle cx="10" cy="19.2" r="1.9" fill="currentColor"/>')
 SPRITE = (f'<svg width="0" height="0" style="position:absolute" aria-hidden="true">'
-          f'<symbol id="foot" viewBox="0 0 7 7">{FOOT}</symbol></svg>')
+          f'<symbol id="foot" viewBox="0 0 20 22">{FOOT}</symbol></svg>')
 
 
 def trail(n=3):
-    feet = ''.join(f'<svg class="foot" viewBox="0 0 7 7"><use href="#foot"/></svg>' for _ in range(n))
+    feet = ''.join(f'<svg class="foot" viewBox="0 0 20 22"><use href="#foot"/></svg>' for _ in range(n))
     return f'<span class="trail" aria-hidden="true">{feet}</span>'
 
 
