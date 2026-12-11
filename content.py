@@ -78,7 +78,7 @@ UI = {
 PROJECTS = [
     {
         'slug': 'duckguessr', 'title': 'Duckguessr', 'status': 'released', 'year': '2026',
-        'image': 'duckguessr/guess', 'hero': 'duckguessr/guess',
+        'image': 'duckguessr/upside-down', 'hero': 'duckguessr/upside-down',
         'links': [
             ('https://github.com/Ducktectif/duckguessr-releases/releases/latest',
              {'en': 'Download for Windows', 'es': 'Descargar para Windows'}, True),
@@ -87,7 +87,7 @@ PROJECTS = [
         ],
         'gallery': [
             ('duckguessr/wheel', 'The casino wheel before a round', 'La ruleta del casino antes de una ronda'),
-            ('duckguessr/upside-down', 'A punishment: Street View upside down', 'Un castigo: Street View boca abajo'),
+            ('duckguessr/guess', 'Placing a guess on the map while the Owner comments', 'Poniendo el pin en el mapa mientras el dueño comenta'),
             ('duckguessr/victory', 'Victory screen', 'Pantalla de victoria'),
         ],
         'en': {
