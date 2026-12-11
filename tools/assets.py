@@ -80,6 +80,12 @@ def main():
     face.resize((512, 512), Image.LANCZOS).save(d / 'avatar.png', optimize=True)
     sizes['avatar.png'] = (512, 512)
     face.resize((96, 96), Image.LANCZOS).save(d / 'avatar-sm.png', optimize=True)
+    # version redonda con fondo transparente, para el README del perfil de GitHub (alli no hay CSS)
+    from PIL import ImageDraw as _D
+    big = Image.new('L', (1024, 1024), 0); _D.Draw(big).ellipse((0, 0, 1023, 1023), fill=255)
+    rnd = face.resize((400, 400), Image.LANCZOS).convert('RGBA'); rnd.putalpha(big.resize((400, 400), Image.LANCZOS))
+    rnd.save(d / 'avatar-round.png', optimize=True)
+    sizes['avatar-round.png'] = (400, 400)
     sizes['avatar-sm.png'] = (96, 96)
     face.resize((180, 180), Image.LANCZOS).save(OUT / 'apple-touch-icon.png', optimize=True)
     small = face.resize((64, 64), Image.LANCZOS).convert('RGBA')
