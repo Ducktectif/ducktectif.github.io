@@ -309,6 +309,8 @@ def main():
     for name in ('style.css', 'site.js'):
         (DOCS / name).write_text((ROOT / 'src' / name).read_text(encoding='utf-8'), encoding='utf-8')
     (DOCS / '.nojekyll').write_text('')
+    # verificacion de Google Search Console: no borrar o se pierde la propiedad
+    (DOCS / 'google23688cb4de7e7127.html').write_text('google-site-verification: google23688cb4de7e7127.html')
     urls = ['/', '/es/'] + [f'/projects/{p["slug"]}.html' for p in PROJECTS] + [f'/es/projects/{p["slug"]}.html' for p in PROJECTS]
     (DOCS / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
