@@ -328,7 +328,7 @@ def testers_page(lang):
                     f'aria-label="{e(tt["join_aria"].format(app=p["title"]))}">{e(tt["join"])}</a></p>')
         else:
             # TODO: el grupo aun no existe; boton desactivado hasta poner su URL en TESTER_GROUPS (content.py)
-            join = (f'<p class="links"><span class="btn btn--soon" aria-disabled="true">{e(tt["soon"])}</span>'
+            join = (f'<p class="links"><button class="btn btn--soon" type="button" disabled>{e(tt["soon"])}</button>'
                     f'<span class="tester__soon">{e(tt["soon_note"])}</span></p>')
         apps.append(f'''
 <section class="folder tester" aria-labelledby="t-{p['slug']}">

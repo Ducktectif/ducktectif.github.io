@@ -289,7 +289,7 @@ section[id] { scroll-margin-top: 72px; }
 /* el boton baja al fondo de la carpeta para que los dos queden a la misma altura */
 .tester .links { margin: auto 0 0; padding-top: 8px; align-items: center; gap: 8px 14px; }
 /* grupo aun sin crear: borde discontinuo, como las carpetas sin cerrar, y sin cursor de enlace */
-.btn--soon { border-style: dashed; color: var(--soft); border-color: var(--soft); cursor: default; }
+.btn--soon { font: inherit; font-weight: 700; border-style: dashed; color: var(--soft); border-color: var(--soft); cursor: default; }
 .btn--soon:hover { background: transparent; }
 .tester__soon { font-size: 15px; color: var(--soft); }
 .testers__how { display: grid; grid-template-columns: 3fr 2fr; gap: 40px; margin-top: 56px; }
@@ -351,6 +351,7 @@ section[id] { scroll-margin-top: 72px; }
   .gallery__grid { grid-template-columns: 1fr; }
   .testers__apps { grid-template-columns: 1fr; gap: 56px; margin-top: 48px; }
   .testers__how { margin-top: 48px; }
+  .testers .project__head h1 .trail { display: flex; width: max-content; margin: 0 0 10px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .btn, .theme { transition: background-color .15s, border-color .15s; }
