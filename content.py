@@ -66,13 +66,13 @@ UI = {
             'steps': [
                 'You join the group with your Google account. That group is the list of people allowed to install the test version.',
                 'When the test opens, I email that account with the Google Play link.',
-                'You install the app from Google Play like any other. New versions arrive by themselves.',
+                'You open the link, accept the invitation to test and install the app from Google Play like any other. New versions arrive by themselves.',
                 'You use it as you normally would and tell me what breaks or feels odd, by replying to my emails or from the app\'s Google Play page, where testers can send private feedback.',
             ],
             'facts_title': 'Good to know',
             'facts': [
                 ('What you need', 'An Android phone or tablet and a Google account.'),
-                ('How long', 'Google counts 14 days in a row from when you join the test, so please stay in until then. After that, stay or leave as you like.'),
+                ('How long', 'Google counts 14 days in a row from when you accept the invitation, so please stay in until then. After that, stay or leave as you like.'),
                 ('Cost', 'Nothing. The test versions are free.'),
                 ('Your email', 'Only Google Play and I see it. Other testers cannot see who is in the group.'),
                 ('Leaving', 'Any time, from the group page.'),
@@ -129,13 +129,13 @@ UI = {
             'steps': [
                 'Te unes al grupo con tu cuenta de Google. Ese grupo es la lista de personas que pueden instalar la versión de prueba.',
                 'Cuando abra el test, te escribo a esa cuenta con el enlace de Google Play.',
-                'La instalas desde Google Play como cualquier otra app. Las versiones nuevas te llegan solas.',
+                'Abres el enlace, aceptas la invitación al test y la instalas desde Google Play como cualquier otra app. Las versiones nuevas te llegan solas.',
                 'La usas como la usarías normalmente y me cuentas lo que falle o se te haga raro, respondiendo a mis correos o desde la ficha de la app en Google Play, donde los testers pueden mandar comentarios privados.',
             ],
             'facts_title': 'Lo que conviene saber',
             'facts': [
                 ('Qué necesitas', 'Un móvil o una tablet Android y una cuenta de Google.'),
-                ('Cuánto dura', 'Google cuenta 14 días seguidos desde que te apuntas al test, así que te pido que sigas dentro hasta entonces. Después, te quedas o te vas, como prefieras.'),
+                ('Cuánto dura', 'Google cuenta 14 días seguidos desde que aceptas la invitación, así que te pido que sigas dentro hasta entonces. Después, te quedas o te vas, como prefieras.'),
                 ('Cuánto cuesta', 'Nada. Las versiones de prueba son gratis.'),
                 ('Tu correo', 'Solo lo vemos Google Play y yo. Los demás testers no ven quién está en el grupo.'),
                 ('Salirte', 'Cuando quieras, desde la página del grupo.'),
