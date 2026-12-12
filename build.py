@@ -8,7 +8,7 @@ import json
 from html import escape
 from pathlib import Path
 
-from content import CURSEFORGE, GITHUB, KOFI, PROJECTS, SITE, UI
+from content import CURSEFORGE, GITHUB, KOFI, PROJECTS, SITE, TESTER_GROUPS, UI
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / 'docs'
@@ -66,11 +66,12 @@ def stamp(p, t, cls=''):
     return f'<span class="stamp stamp--{p["status"]}{cls}">{e(t["status"][p["status"]])}</span>'
 
 
-def links_html(p, lang, cls='links'):
-    if not p['links']:
+def links_html(p, lang, cls='links', extra=()):
+    items = list(extra) + p['links']
+    if not items:
         return ''
     out = []
-    for url, label, primary in p['links']:
+    for url, label, primary in items:
         c = 'btn btn--primary' if primary else 'btn'
         out.append(f'<a class="{c}" href="{e(url)}">{e(label[lang])}</a>')
     return f'<p class="{cls}">' + ''.join(out) + '</p>'
@@ -229,7 +230,7 @@ def home(lang):
   <div class="rows">{''.join(rows)}</div>
   <div class="open">
     <h3 class="group">{e(t['open'])}</h3>
-    <p class="open__intro">{e(t['open_intro'])}</p>
+    <p class="open__intro">{e(t['open_intro'])} {e(t['open_testers'])} <a href="testers.html">{e(t['testers_link'])}</a>.</p>
     <div class="board"><svg class="threads" aria-hidden="true"></svg>{board}</div>
   </div>
 </section>
@@ -254,6 +255,8 @@ def project_page(p, lang):
     i = PROJECTS.index(p)
     nxt = PROJECTS[(i + 1) % len(PROJECTS)]
     home_href = '../index.html'
+    # las apps que buscan testers enlazan a la pagina de inscripcion
+    tester_link = [('../testers.html', {lang: t['testers_btn']}, True)] if p['slug'] in TESTER_GROUPS else []
     hero = ''
     if p['hero']:
         hero = f'<figure class="hero">{img_tag(p["hero"], "", prefix, eager=True)}</figure>'
@@ -280,7 +283,7 @@ def project_page(p, lang):
     <p class="case__num">{t['case']} {i + 1:02d} {stamp(p, t)}</p>
     <h1>{e(p['title'])}</h1>
     <p class="case__lead">{e(tp['summary'])}</p>
-    {links_html(p, lang)}
+    {links_html(p, lang, extra=tester_link)}
   </header>
   {hero}
   <div class="project__body">
@@ -299,6 +302,69 @@ def project_page(p, lang):
     return page(lang, f'{p["title"]} · ducktectif', tp['summary'], f'projects/{p["slug"]}.html', main, prefix, other)
 
 
+def group_url(slug):
+    """URL de invitacion del grupo de testers, o None si aun es el marcador PENDIENTE."""
+    url = TESTER_GROUPS.get(slug, '')
+    return None if url.startswith('PENDIENTE') else url
+
+
+def testers_page(lang):
+    t = UI[lang]
+    tt = t['testers']
+    prefix = '../' if lang == 'es' else ''
+    apps = []
+    for i, p in enumerate(PROJECTS):
+        if p['slug'] not in TESTER_GROUPS:
+            continue
+        tp = p[lang]['tester']
+        href = f'projects/{p["slug"]}.html'
+        if p['image']:
+            media = f'<a class="case__media evidence" href="{href}" tabindex="-1" aria-hidden="true">{img_tag(p["image"], "", prefix, small=True)}</a>'
+        else:
+            media = f'<a class="case__media case__glyph" href="{href}" tabindex="-1" aria-hidden="true"><span lang="ja">{p["glyph"]}</span></a>'
+        url = group_url(p['slug'])
+        if url:
+            join = (f'<p class="links"><a class="btn btn--primary" href="{e(url)}" '
+                    f'aria-label="{e(tt["join_aria"].format(app=p["title"]))}">{e(tt["join"])}</a></p>')
+        else:
+            # TODO: el grupo aun no existe; boton desactivado hasta poner su URL en TESTER_GROUPS (content.py)
+            join = (f'<p class="links"><span class="btn btn--soon" aria-disabled="true">{e(tt["soon"])}</span>'
+                    f'<span class="tester__soon">{e(tt["soon_note"])}</span></p>')
+        apps.append(f'''
+<section class="folder tester" aria-labelledby="t-{p['slug']}">
+  <p class="folder__tab">{t['case']} {i + 1:02d}</p>
+  {media}
+  <h2 id="t-{p['slug']}"><a href="{href}">{e(p['title'])}</a></h2>
+  <p>{e(tp['pitch'])}</p>
+  <p class="tester__needs"><b>{e(tt['needs'])}:</b> {e(tp['needs'])}</p>
+  {join}
+</section>''')
+    steps = ''.join(f'<li>{e(x)}</li>' for x in tt['steps'])
+    facts = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in tt['facts'])
+    main = f'''
+<article class="project testers">
+  <p class="crumb"><a href="index.html#cases">{e(t['back'])}</a></p>
+  <header class="project__head">
+    <h1>{trail()}{e(tt['h1'])}</h1>
+    <p class="case__lead">{e(tt['lead'])}</p>
+    <p>{e(tt['groups_note'])}</p>
+  </header>
+  <div class="testers__apps">{''.join(apps)}</div>
+  <section class="testers__how indexcard" aria-labelledby="t-how">
+    <div>
+      <h2 id="t-how">{e(tt['how_title'])}</h2>
+      <ol class="steps">{steps}</ol>
+    </div>
+    <div>
+      <h2>{e(tt['facts_title'])}</h2>
+      <dl class="tools">{facts}</dl>
+    </div>
+  </section>
+</article>'''
+    other = '../testers.html' if lang == 'es' else 'es/testers.html'
+    return page(lang, tt['title'], tt['description'], 'testers.html', main, prefix, other)
+
+
 def main():
     for lang in ('en', 'es'):
         base = DOCS if lang == 'en' else DOCS / 'es'
@@ -306,12 +372,13 @@ def main():
         (base / 'index.html').write_text(home(lang), encoding='utf-8')
         for p in PROJECTS:
             (base / 'projects' / f'{p["slug"]}.html').write_text(project_page(p, lang), encoding='utf-8')
+        (base / 'testers.html').write_text(testers_page(lang), encoding='utf-8')
     for name in ('style.css', 'site.js'):
         (DOCS / name).write_text((ROOT / 'src' / name).read_text(encoding='utf-8'), encoding='utf-8')
     (DOCS / '.nojekyll').write_text('')
     # verificacion de Google Search Console: no borrar o se pierde la propiedad
     (DOCS / 'google23688cb4de7e7127.html').write_text('google-site-verification: google23688cb4de7e7127.html')
-    urls = ['/', '/es/'] + [f'/projects/{p["slug"]}.html' for p in PROJECTS] + [f'/es/projects/{p["slug"]}.html' for p in PROJECTS]
+    urls = ['/', '/es/', '/testers.html', '/es/testers.html'] + [f'/projects/{p["slug"]}.html' for p in PROJECTS] + [f'/es/projects/{p["slug"]}.html' for p in PROJECTS]
     (DOCS / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     (DOCS / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')

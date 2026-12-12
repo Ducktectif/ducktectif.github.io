@@ -7,6 +7,14 @@ CURSEFORGE = 'https://www.curseforge.com/members/ducktectif/projects'
 KOFI = 'https://ko-fi.com/ducktectif'
 SITE = 'https://ducktectif.github.io'
 
+# Enlaces de invitacion de los Google Groups de testers (uno por app).
+# Mientras empiecen por PENDIENTE, el boton sale desactivado con el texto "Pronto".
+# Pasos para crearlos en TESTERS-PENDIENTE.md.
+TESTER_GROUPS = {
+    'kamo': 'PENDIENTE_URL_GRUPO_KAMO',
+    'duckpad': 'PENDIENTE_URL_GRUPO_DUCKPAD',
+}
+
 UI = {
     'en': {
         'lang_name': 'English', 'other': 'es', 'other_label': 'Español',
@@ -43,6 +51,33 @@ UI = {
         'footer': 'Made by ducktectif. The code of this site is on',
         'full_image': 'Open the full-size image',
         'no_images': 'No screenshots yet.',
+        'open_testers': 'Got an Android phone? You can try them before they come out:',
+        'testers_link': 'sign up as a tester', 'testers_btn': 'Sign up as a tester',
+        'testers': {
+            'title': 'Testers wanted for Kamo and DuckPad · ducktectif',
+            'description': 'Sign up to try Kamo and DuckPad, two Android apps by ducktectif, before they come out on Google Play.',
+            'h1': 'Testers wanted',
+            'lead': 'Kamo and DuckPad are my two open cases: Android apps that already work and that I want to publish on Google Play. Before that, Google asks for at least 12 people to test each one for 14 days in a row. If you have an Android phone, you can be one of them.',
+            'groups_note': 'There is one group per app. Join the one you want to try, or both.',
+            'join': 'Join the testers group', 'join_aria': 'Join the {app} testers group',
+            'soon': 'Soon', 'soon_note': 'This group is not open yet.',
+            'needs': 'You need',
+            'how_title': 'How it works',
+            'steps': [
+                'You join the group with your Google account. That group is the list of people allowed to install the test version.',
+                'When the test opens, I email that account with the Google Play link.',
+                'You install the app from Google Play like any other. New versions arrive by themselves.',
+                'You use it as you normally would and tell me what breaks or feels odd, by replying to my emails or from the app\'s Google Play page, where testers can send private feedback.',
+            ],
+            'facts_title': 'Good to know',
+            'facts': [
+                ('What you need', 'An Android phone or tablet and a Google account.'),
+                ('How long', 'Google counts 14 days in a row from when you join the test, so please stay in until then. After that, stay or leave as you like.'),
+                ('Cost', 'Nothing. The test versions are free.'),
+                ('Your email', 'Only Google Play and I see it. Other testers cannot see who is in the group.'),
+                ('Leaving', 'Any time, from the group page.'),
+            ],
+        },
     },
     'es': {
         'lang_name': 'Español', 'other': 'en', 'other_label': 'English',
@@ -79,6 +114,33 @@ UI = {
         'footer': 'Hecho por ducktectif. El código de esta web está en',
         'full_image': 'Abrir la imagen a tamaño completo',
         'no_images': 'Todavía no hay capturas.',
+        'open_testers': '¿Tienes Android? Puedes probarlos antes de que salgan:',
+        'testers_link': 'apúntate como tester', 'testers_btn': 'Apuntarme como tester',
+        'testers': {
+            'title': 'Testers para Kamo y DuckPad · ducktectif',
+            'description': 'Apúntate para probar Kamo y DuckPad, dos apps de Android de ducktectif, antes de que salgan en Google Play.',
+            'h1': 'Se buscan testers',
+            'lead': 'Kamo y DuckPad son mis dos casos abiertos: apps de Android que ya funcionan y que quiero publicar en Google Play. Antes, Google pide que al menos 12 personas prueben cada una durante 14 días seguidos. Si tienes un Android, puedes ser una de ellas.',
+            'groups_note': 'Hay un grupo por app. Únete al de la que quieras probar, o a los dos.',
+            'join': 'Unirme al grupo de testers', 'join_aria': 'Unirme al grupo de testers de {app}',
+            'soon': 'Pronto', 'soon_note': 'Este grupo aún no está abierto.',
+            'needs': 'Necesitas',
+            'how_title': 'Cómo funciona',
+            'steps': [
+                'Te unes al grupo con tu cuenta de Google. Ese grupo es la lista de personas que pueden instalar la versión de prueba.',
+                'Cuando abra el test, te escribo a esa cuenta con el enlace de Google Play.',
+                'La instalas desde Google Play como cualquier otra app. Las versiones nuevas te llegan solas.',
+                'La usas como la usarías normalmente y me cuentas lo que falle o se te haga raro, respondiendo a mis correos o desde la ficha de la app en Google Play, donde los testers pueden mandar comentarios privados.',
+            ],
+            'facts_title': 'Lo que conviene saber',
+            'facts': [
+                ('Qué necesitas', 'Un móvil o una tablet Android y una cuenta de Google.'),
+                ('Cuánto dura', 'Google cuenta 14 días seguidos desde que te apuntas al test, así que te pido que sigas dentro hasta entonces. Después, te quedas o te vas, como prefieras.'),
+                ('Cuánto cuesta', 'Nada. Las versiones de prueba son gratis.'),
+                ('Tu correo', 'Solo lo vemos Google Play y yo. Los demás testers no ven quién está en el grupo.'),
+                ('Salirte', 'Cuando quieras, desde la página del grupo.'),
+            ],
+        },
     },
 }
 
@@ -359,6 +421,8 @@ PROJECTS = [
                     'It works and is open source (GPL-3.0). Before publishing it on Google Play I still need a developer account and a round of testing with other people.',
                 ]),
             ],
+            'tester': {'pitch': 'Turns your phone into a Bluetooth controller for Windows, with every button movable and resizable. The PC needs no software.',
+                       'needs': 'Android 9 or later, and a Windows PC with Bluetooth.'},
             'facts': [('Platform', 'Android 9 or later, Windows'), ('Built with', 'Kotlin, Bluetooth LE'), ('Tested on', 'Realme 7 5G, Redmi Pad SE'), ('License', 'GPL-3.0')],
         },
         'es': {
@@ -382,6 +446,8 @@ PROJECTS = [
                     'Funciona y es de código abierto (GPL-3.0). Antes de publicarla en Google Play me falta la cuenta de desarrollador y una ronda de pruebas con otra gente.',
                 ]),
             ],
+            'tester': {'pitch': 'Convierte el móvil en un mando Bluetooth para Windows, con cada botón movible y de tamaño ajustable. El PC no necesita ningún programa.',
+                       'needs': 'Android 9 o posterior, y un PC con Windows y Bluetooth.'},
             'facts': [('Plataforma', 'Android 9 o posterior, Windows'), ('Hecha con', 'Kotlin, Bluetooth LE'), ('Probada en', 'Realme 7 5G, Redmi Pad SE'), ('Licencia', 'GPL-3.0')],
         },
     },
@@ -406,6 +472,8 @@ PROJECTS = [
                     'In development, for my own use first. If it holds up, it goes to Google Play.',
                 ]),
             ],
+            'tester': {'pitch': 'A reader for the comics, manga and webtoons on your phone. It crops the margins, splits double pages and keeps your place.',
+                       'needs': 'Android 8 or later, and some comics or manga saved on the phone.'},
             'facts': [('Platform', 'Android 8 or later'), ('Built with', 'Kotlin, Jetpack Compose')],
         },
         'es': {
@@ -424,6 +492,8 @@ PROJECTS = [
                     'En desarrollo, primero para uso propio. Si funciona bien, irá a Google Play.',
                 ]),
             ],
+            'tester': {'pitch': 'Un lector para los cómics, el manga y los webtoons que guardas en el móvil. Recorta los márgenes, separa las páginas dobles y no pierde por dónde ibas.',
+                       'needs': 'Android 8 o posterior, y algún cómic o manga guardado en el móvil.'},
             'facts': [('Plataforma', 'Android 8 o posterior'), ('Hecho con', 'Kotlin, Jetpack Compose')],
         },
     },
