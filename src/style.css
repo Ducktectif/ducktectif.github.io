@@ -289,6 +289,82 @@ section[id] { scroll-margin-top: 72px; }
 .next a { font-family: Fredoka, sans-serif; font-size: 26px; color: var(--ink); display: inline-flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; min-height: 44px; }
 .next a span { font-family: Nunito, sans-serif; font-size: 16px; font-weight: 700; color: var(--soft); }
 
+/* Pagina de testers: una carpeta por app, con el boton para unirse a su grupo,
+   y debajo la ficha rayada con los pasos, la misma que "Como trabajo" */
+.testers .project__head h1 .trail { margin-right: 18px; }
+.testers__apps { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 64px; align-items: stretch; }
+.tester { margin-top: 0; display: flex; flex-direction: column; }
+.tester .case__media { margin-bottom: 20px; }
+.tester .case__media > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.tester .case__glyph { margin-bottom: 20px; }
+.tester h2 { font-size: clamp(28px, 3.4vw, 36px); margin-bottom: 10px; }
+.tester h2 a { color: var(--ink); text-decoration: none; }
+.tester h2 a:hover { text-decoration: underline; }
+.tester__needs { font-size: 15px; }
+/* el boton baja al fondo de la carpeta para que los dos queden a la misma altura */
+.tester .links { margin: auto 0 0; padding-top: 8px; align-items: center; gap: 8px 14px; }
+/* grupo aun sin crear: borde discontinuo, como las carpetas sin cerrar, y sin cursor de enlace */
+.btn--soon { font: inherit; font-weight: 700; border-style: dashed; color: var(--soft); border-color: var(--soft); cursor: default; }
+.btn--soon:hover { background: transparent; }
+.tester__soon { font-size: 15px; color: var(--soft); }
+.testers__how { display: grid; grid-template-columns: 3fr 2fr; gap: 40px; margin-top: 56px; }
+.testers__how h2 { font-size: 26px; margin-bottom: 12px; }
+.steps { padding-left: 1.4em; }
+.steps li { margin-bottom: 10px; padding-left: 4px; }
+.steps li::marker { font-family: Fredoka, sans-serif; color: #8C2730; }
+/* Se buscan testigos: el unico sitio de la web con el amarillo del pato de fondo, para que
+   apuntarse como tester sea lo primero que se ve en los casos abiertos. Colores fijos en los dos temas. */
+.wanted {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px;
+  margin: 8px 0 32px; padding: 20px 24px; background: #FFD52E; color: #2B1608;
+  border: 2px solid #2B1608; border-radius: 10px; box-shadow: 0 4px 0 #2B1608;
+}
+.wanted p { margin: 0; }
+.wanted__title { font-family: Fredoka, sans-serif; font-size: clamp(24px, 3vw, 30px); line-height: 1.15; margin-bottom: 4px !important; }
+.btn--wanted {
+  background: #FFD52E; color: #2B1608; border-color: #2B1608; box-shadow: 0 3px 0 #2B1608;
+  font-size: 17px; padding: 10px 20px;
+}
+.btn--wanted:hover { background: #FFE57A; }
+.btn--wanted:active { transform: translateY(2px); box-shadow: 0 1px 0 #2B1608; }
+/* dentro del cartel amarillo el boton va en tinta para destacar sobre el fondo */
+.wanted .btn--wanted { background: #2B1608; color: #FFD52E; box-shadow: none; }
+.wanted .btn--wanted:hover { background: #4A2A14; }
+.wanted :focus-visible { outline-color: #2B1608; }
+
+/* el chiste del titulo, mas pequeno y en el color suave para que no compita con el titular */
+.h1__aside { display: block; margin-top: 8px; font-family: Nunito, sans-serif; font-weight: 700; font-size: clamp(17px, 2vw, 21px); color: var(--soft); }
+
+/* Preguntas al detective: details nativo, que ya se abre con teclado y lector de pantalla */
+.faq { margin-top: 64px; max-width: 760px; }
+.faq h2 { font-size: clamp(28px, 3.6vw, 36px); margin-bottom: 18px; }
+.faq details { border-bottom: 2px solid var(--line); }
+.faq details:first-of-type { border-top: 2px solid var(--line); }
+.faq summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 52px; padding: 10px 4px; cursor: pointer; list-style: none;
+  font-family: Fredoka, sans-serif; font-size: 19px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+/* un + que gira a x al abrir: dice que se despliega sin anadir iconos */
+.faq summary::after { content: "+"; flex: none; font-size: 26px; line-height: 1; color: var(--link); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:hover { color: var(--link); }
+.faq details p { padding: 0 4px 14px; }
+@media (prefers-reduced-motion: no-preference) { .faq summary::after { transition: transform .15s; } }
+
+/* Buzon de pistas: una caja de papel con la ranura arriba, donde se echan las pistas */
+.tips { padding-bottom: 72px; }
+.tipbox { position: relative; max-width: 760px; background: var(--folder); border: 2px solid var(--ink); border-radius: 10px; padding: 40px 32px 24px; }
+.tipbox__slot { position: absolute; top: 14px; left: 32px; width: 96px; height: 8px; border-radius: 4px; background: var(--ink); }
+.tipbox h2 { font-size: clamp(28px, 3.6vw, 36px); margin-bottom: 10px; }
+.tipbox__note { color: var(--soft); font-size: 15px; }
+.tipbox .links { align-items: center; gap: 8px 14px; margin-top: 8px; }
+.testers + .tips { padding-top: 0; }
+
+/* la ficha es siempre papel claro: sus enlaces no usan el amarillo del tema oscuro */
+.indexcard a { color: #8C2730; }
+
 .foot-note { padding: 24px var(--side) 40px; border-top: 2px solid var(--line); color: var(--soft); font-size: 15px; }
 .foot-note p { margin: 0; max-width: none; }
 
@@ -305,6 +381,7 @@ section[id] { scroll-margin-top: 72px; }
   .facts { position: static; margin-bottom: 32px; }
   .how__cols { grid-template-columns: 1fr; gap: 16px; }
   .board { grid-template-columns: 1fr 1fr; }
+  .testers__how { grid-template-columns: 1fr; gap: 16px; }
   .note { grid-column: 1 / -1; grid-row: 2; margin: 0 auto; max-width: 320px; }
   .intro__inner { grid-template-columns: auto 1fr; }
   .badge { grid-column: 1 / -1; grid-template-columns: auto auto 1fr; min-width: 0; }
@@ -339,6 +416,13 @@ section[id] { scroll-margin-top: 72px; }
   .gallery__grid { grid-template-columns: 1fr; }
   .model3d__folder { padding: 14px; }
   .model3d__wait { aspect-ratio: 1; }
+  .testers__apps { grid-template-columns: 1fr; gap: 56px; margin-top: 48px; }
+  .testers__how { margin-top: 48px; }
+  .faq { margin-top: 48px; }
+  .faq summary { font-size: 17px; }
+  .tipbox { padding: 36px 18px 18px; }
+  .tipbox__slot { left: 18px; }
+  .testers .project__head h1 .trail { display: flex; width: max-content; margin: 0 0 10px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .btn, .theme { transition: background-color .15s, border-color .15s; }

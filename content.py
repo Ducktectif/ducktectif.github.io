@@ -7,6 +7,16 @@ CURSEFORGE = 'https://www.curseforge.com/members/ducktectif/projects'
 KOFI = 'https://ko-fi.com/ducktectif'
 SITE = 'https://ducktectif.github.io'
 
+# Enlaces de invitacion de los Google Groups de testers (uno por app).
+# Mientras empiecen por PENDIENTE, el boton sale desactivado con el texto "Pronto".
+# Pasos para crearlos en TESTERS-PENDIENTE.md.
+TESTER_GROUPS = {
+    'kamo': 'https://groups.google.com/g/kamo-testers',
+    'duckpad': 'https://groups.google.com/g/duckpad-testers',
+}
+# Formulario del buzon de pistas (opiniones, ideas y fallos). Mismo truco: PENDIENTE = boton "Pronto".
+TIPS_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfmpzJFJBTSO6Q-pgQAmvssq6LlivC8PLqnM-qeLZ0AyvnI4w/viewform'
+
 UI = {
     'en': {
         'lang_name': 'English', 'other': 'es', 'other_label': 'Español',
@@ -43,6 +53,52 @@ UI = {
         'footer': 'Made by ducktectif. The code of this site is on',
         'full_image': 'Open the full-size image',
         'no_images': 'No screenshots yet.',
+        'open_testers': 'Got an Android phone? Try Kamo and DuckPad before they come out on Google Play.',
+        'wanted_title': 'Witnesses wanted',
+        'testers_link': 'sign up as a tester', 'testers_btn': 'Sign up as a tester',
+        'testers': {
+            'title': 'Witnesses wanted: test Kamo and DuckPad · ducktectif',
+            'description': 'Sign up to try Kamo and DuckPad, two Android apps by ducktectif, before they come out on Google Play.',
+            'h1': 'Witnesses wanted', 'h1_aside': '(testers, really)',
+            'lead': 'Kamo and DuckPad are my two open cases: Android apps that already work and that I want to publish on Google Play. Before that, Google asks for at least 12 people to test each one for 14 days in a row. I am gathering those people now: as soon as a group has enough people, I open the test for that app.',
+            'groups_note': 'There is one group per app. Join the one you want to try, or both.',
+            'join': 'Join the testers group', 'join_aria': 'Join the {app} testers group',
+            'soon': 'Soon', 'soon_note': 'This group is not open yet.',
+            'needs': 'You need',
+            'how_title': 'How it works',
+            'steps': [
+                'You join the group with your Google account. For now it is just a list: there is nothing to install yet.',
+                'When the group has enough people, I prepare the test version on Google Play and email everyone the link.',
+                'You open the link, accept the invitation to test and install the app from Google Play like any other. New versions arrive by themselves.',
+                'You use it as you normally would and tell me what breaks or feels odd, by replying to my emails or from the app\'s Google Play page, where testers can send private feedback.',
+            ],
+            'facts_title': 'Good to know',
+            'facts': [
+                ('What you need', 'An Android phone or tablet and a Google account.'),
+                ('How long', 'Google counts 14 days in a row from when you accept the invitation, so please stay in until then. After that, stay or leave as you like.'),
+                ('Cost', 'Nothing. The test versions are free.'),
+                ('Your email', 'Only Google Play and I see it. Other testers cannot see who is in the group.'),
+                ('Leaving', 'Any time, from the group page.'),
+            ],
+            'faq_title': 'Questions for the detective',
+            'faq': [
+                ('When does the test start?', 'When the group for that app has enough people: Google asks for 12, and I wait for a few more in case someone drops out. Until then you do not have to do anything; I will email you when it is ready.'),
+                ('Does it cost anything?', 'No. Neither the test nor the test versions.'),
+                ('Do I need a Gmail address?', 'You need a Google account. It can be Gmail or another email registered with Google, but it has to be the same account you use for Google Play on your phone.'),
+                ('What if the app crashes?', 'That is what the test is for. Tell me what you were doing when it happened; that is usually enough for me to reproduce it.'),
+                ('What if I leave before the 14 days?', 'You can, no problem. You just will not count towards the 12 people Google asks for, so if you can, stay until then.'),
+                ('How many emails will I get?', 'One when the test opens, and one for each new version worth trying. No advertising.'),
+                ('Does DuckPad work with Mac, Linux or consoles?', 'I have only tested it with Windows 10 and 11, which is what it is made for. If you try it somewhere else, I would like to know what happens.'),
+                ('What happens when the app comes out on Google Play?', 'You keep the app and keep getting updates. If you prefer the public version, leave the testing programme from the app\'s Google Play page.'),
+                ('Can I bring someone else?', 'Yes: send them this page. Everyone joins with their own account.'),
+            ],
+        },
+        'tips': {
+            'title': 'Tip line',
+            'lead': 'Tried something of mine and have an opinion, an idea or a bug to report? Leave it here. It is a short form, for any project, and you do not need to have signed up as a tester.',
+            'note': 'I read everything. Nothing gets published without your permission.',
+            'btn': 'Leave a tip', 'soon': 'Soon', 'soon_note': 'The form is not open yet.',
+        },
     },
     'es': {
         'lang_name': 'Español', 'other': 'en', 'other_label': 'English',
@@ -79,6 +135,52 @@ UI = {
         'footer': 'Hecho por ducktectif. El código de esta web está en',
         'full_image': 'Abrir la imagen a tamaño completo',
         'no_images': 'Todavía no hay capturas.',
+        'open_testers': '¿Tienes Android? Prueba Kamo y DuckPad antes de que salgan en Google Play.',
+        'wanted_title': 'Se buscan testigos',
+        'testers_link': 'apúntate como tester', 'testers_btn': 'Apuntarme como tester',
+        'testers': {
+            'title': 'Se buscan testigos: prueba Kamo y DuckPad · ducktectif',
+            'description': 'Apúntate para probar Kamo y DuckPad, dos apps de Android de ducktectif, antes de que salgan en Google Play.',
+            'h1': 'Se buscan testigos', 'h1_aside': '(bueno, testers)',
+            'lead': 'Kamo y DuckPad son mis dos casos abiertos: apps de Android que ya funcionan y que quiero publicar en Google Play. Antes, Google pide que al menos 12 personas prueben cada una durante 14 días seguidos. Estoy reuniendo a esas personas: en cuanto un grupo tenga gente suficiente, abro el test de esa app.',
+            'groups_note': 'Hay un grupo por app. Únete al de la que quieras probar, o a los dos.',
+            'join': 'Unirme al grupo de testers', 'join_aria': 'Unirme al grupo de testers de {app}',
+            'soon': 'Pronto', 'soon_note': 'Este grupo aún no está abierto.',
+            'needs': 'Necesitas',
+            'how_title': 'Cómo funciona',
+            'steps': [
+                'Te unes al grupo con tu cuenta de Google. De momento es solo una lista: todavía no hay nada que instalar.',
+                'Cuando el grupo tenga gente suficiente, preparo la versión de prueba en Google Play y os escribo a todos con el enlace.',
+                'Abres el enlace, aceptas la invitación al test y la instalas desde Google Play como cualquier otra app. Las versiones nuevas te llegan solas.',
+                'La usas como la usarías normalmente y me cuentas lo que falle o se te haga raro, respondiendo a mis correos o desde la ficha de la app en Google Play, donde los testers pueden mandar comentarios privados.',
+            ],
+            'facts_title': 'Lo que conviene saber',
+            'facts': [
+                ('Qué necesitas', 'Un móvil o una tablet Android y una cuenta de Google.'),
+                ('Cuánto dura', 'Google cuenta 14 días seguidos desde que aceptas la invitación, así que te pido que sigas dentro hasta entonces. Después, te quedas o te vas, como prefieras.'),
+                ('Cuánto cuesta', 'Nada. Las versiones de prueba son gratis.'),
+                ('Tu correo', 'Solo lo vemos Google Play y yo. Los demás testers no ven quién está en el grupo.'),
+                ('Salirte', 'Cuando quieras, desde la página del grupo.'),
+            ],
+            'faq_title': 'Preguntas al detective',
+            'faq': [
+                ('¿Cuándo empieza el test?', 'Cuando el grupo de esa app tenga gente suficiente: Google pide 12 y espero a unas pocas más por si alguien se baja. Hasta entonces no tienes que hacer nada; te escribiré cuando esté listo.'),
+                ('¿Cuesta algo?', 'No. Ni el test ni las versiones de prueba.'),
+                ('¿Necesito una cuenta de Gmail?', 'Necesitas una cuenta de Google. Puede ser de Gmail o de otro correo dado de alta en Google, pero tiene que ser la misma con la que usas Google Play en el móvil.'),
+                ('¿Y si la app falla?', 'Para eso es el test. Cuéntame qué estabas haciendo cuando pasó; con eso normalmente puedo repetirlo.'),
+                ('¿Y si me salgo antes de los 14 días?', 'Puedes, sin problema. Solo que entonces no cuentas para las 12 personas que pide Google, así que, si puedes, aguanta hasta entonces.'),
+                ('¿Cuántos correos me van a llegar?', 'Uno cuando abra el test y otro con cada versión nueva que merezca probarse. Nada de publicidad.'),
+                ('¿DuckPad funciona con Mac, Linux o consolas?', 'Solo la he probado con Windows 10 y 11, que es para lo que está hecha. Si la pruebas en otro sitio, me interesa saber qué pasa.'),
+                ('¿Qué pasa cuando salga en Google Play?', 'Te quedas con la app y sigues recibiendo actualizaciones. Si prefieres la versión pública, sal del programa de pruebas desde la ficha de la app en Google Play.'),
+                ('¿Puedo traer a alguien más?', 'Sí: pásale esta página. Cada persona se une con su propia cuenta.'),
+            ],
+        },
+        'tips': {
+            'title': 'Buzón de pistas',
+            'lead': '¿Has probado algo mío y tienes una opinión, una idea o un fallo que contar? Déjalo aquí. Es un formulario corto, vale para cualquier proyecto y no hace falta estar apuntado como tester.',
+            'note': 'Lo leo todo. No se publica nada sin tu permiso.',
+            'btn': 'Dejar una pista', 'soon': 'Pronto', 'soon_note': 'El formulario aún no está abierto.',
+        },
     },
 }
 
@@ -371,6 +473,8 @@ PROJECTS = [
                     'It works and is open source (GPL-3.0). Before publishing it on Google Play I still need a developer account and a round of testing with other people.',
                 ]),
             ],
+            'tester': {'pitch': 'Turns your phone into a Bluetooth controller for Windows, with every button movable and resizable. The PC needs no software.',
+                       'needs': 'Android 9 or later, and a Windows PC with Bluetooth.'},
             'facts': [('Platform', 'Android 9 or later, Windows'), ('Built with', 'Kotlin, Bluetooth LE'), ('Tested on', 'Realme 7 5G, Redmi Pad SE'), ('License', 'GPL-3.0')],
         },
         'es': {
@@ -394,6 +498,8 @@ PROJECTS = [
                     'Funciona y es de código abierto (GPL-3.0). Antes de publicarla en Google Play me falta la cuenta de desarrollador y una ronda de pruebas con otra gente.',
                 ]),
             ],
+            'tester': {'pitch': 'Convierte el móvil en un mando Bluetooth para Windows, con cada botón movible y de tamaño ajustable. El PC no necesita ningún programa.',
+                       'needs': 'Android 9 o posterior, y un PC con Windows y Bluetooth.'},
             'facts': [('Plataforma', 'Android 9 o posterior, Windows'), ('Hecha con', 'Kotlin, Bluetooth LE'), ('Probada en', 'Realme 7 5G, Redmi Pad SE'), ('Licencia', 'GPL-3.0')],
         },
     },
@@ -418,6 +524,8 @@ PROJECTS = [
                     'In development, for my own use first. If it holds up, it goes to Google Play.',
                 ]),
             ],
+            'tester': {'pitch': 'A reader for the comics, manga and webtoons on your phone. It crops the margins, splits double pages and keeps your place.',
+                       'needs': 'Android 8 or later, and some comics or manga saved on the phone.'},
             'facts': [('Platform', 'Android 8 or later'), ('Built with', 'Kotlin, Jetpack Compose')],
         },
         'es': {
@@ -436,6 +544,8 @@ PROJECTS = [
                     'En desarrollo, primero para uso propio. Si funciona bien, irá a Google Play.',
                 ]),
             ],
+            'tester': {'pitch': 'Un lector para los cómics, el manga y los webtoons que guardas en el móvil. Recorta los márgenes, separa las páginas dobles y no pierde por dónde ibas.',
+                       'needs': 'Android 8 o posterior, y algún cómic o manga guardado en el móvil.'},
             'facts': [('Plataforma', 'Android 8 o posterior'), ('Hecho con', 'Kotlin, Jetpack Compose')],
         },
     },
