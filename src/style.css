@@ -261,6 +261,21 @@ section[id] { scroll-margin-top: 72px; }
 .facts div:last-child { border-bottom: 0; }
 .facts dt { font-size: 14px; color: var(--soft); font-weight: 700; }
 .facts dd { margin: 0; }
+/* Visor 3D del montaje: una carpeta como las de los casos, con la hoja del modelo dentro.
+   Los controles los pinta montaje/montaje-3d.css con estas mismas variables de color. */
+.model3d { margin: 8px 0 64px; }
+.model3d h2 { font-size: 28px; margin-bottom: 12px; }
+.model3d__folder { position: relative; margin-top: 48px; padding: 24px; background: var(--folder); border: 2px solid var(--ink); border-radius: 0 10px 10px 10px; }
+.model3d__tab {
+  position: absolute; left: -2px; bottom: 100%; margin: 0 0 -2px; padding: 6px 18px 4px;
+  background: var(--folder); border: 2px solid var(--ink); border-bottom: 0; border-radius: 10px 10px 0 0;
+  font-family: Fredoka, sans-serif; font-size: 16px; line-height: 1.4;
+}
+.model3d__wait {
+  display: grid; place-items: center; aspect-ratio: 16 / 11; max-height: 74vh; max-width: none; margin: 0;
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 6px; color: var(--soft); font-weight: 700;
+}
+.model3d .m3d li { margin: 0; }
 .gallery h2 { font-size: 28px; margin-bottom: 16px; }
 .gallery__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
 .gallery figure { margin: 0; }
@@ -322,6 +337,8 @@ section[id] { scroll-margin-top: 72px; }
   .case--compact .case__media > img[src*="icon"] { height: 120px; }
   .case__lead { font-size: 17px; }
   .gallery__grid { grid-template-columns: 1fr; }
+  .model3d__folder { padding: 14px; }
+  .model3d__wait { aspect-ratio: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .btn, .theme { transition: background-color .15s, border-color .15s; }

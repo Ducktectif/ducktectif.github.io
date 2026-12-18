@@ -5,6 +5,7 @@ docs/ es lo que publica GitHub Pages. La version en ingles va en la raiz y la
 espanola en docs/es/.
 """
 import json
+import shutil
 from html import escape
 from pathlib import Path
 
@@ -76,7 +77,7 @@ def links_html(p, lang, cls='links'):
     return f'<p class="{cls}">' + ''.join(out) + '</p>'
 
 
-def page(lang, title, description, path, main, prefix, other_href):
+def page(lang, title, description, path, main, prefix, other_href, head=''):
     t = UI[lang]
     canonical = SITE + ('/es/' if lang == 'es' else '/') + path
     alt_en = SITE + '/' + path
@@ -99,7 +100,7 @@ def page(lang, title, description, path, main, prefix, other_href):
 <link rel="icon" href="{prefix}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png">
 <link rel="preload" href="{prefix}fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{prefix}style.css">
+<link rel="stylesheet" href="{prefix}style.css">{head}
 <script>document.documentElement.classList.add('js');try{{var s=localStorage.getItem('theme');if(s)document.documentElement.dataset.theme=s}}catch(e){{}}</script>
 <script src="{prefix}site.js" defer></script>
 </head>
@@ -273,6 +274,22 @@ def project_page(p, lang):
                         f'{img_tag(key, alt, prefix, small=True)}</a>'
                         f'<figcaption><b>{e(t["exhibit"])} {n}.</b> {e(alt)}</figcaption></figure>')
         gallery = f'<section class="gallery"><h2>{e(t["gallery"])}</h2><div class="gallery__grid">{"".join(figs)}</div></section>'
+    model, head = '', ''
+    if p.get('model3d'):
+        h, lead, tab, wait, err = p['model3d'][lang]
+        head = f'\n<link rel="stylesheet" href="{prefix}montaje/montaje-3d.css">'
+        # site.js descarga el visor al acercarse a la seccion y lo monta en lugar del aviso de carga
+        model = f'''<section class="model3d" aria-labelledby="model3d-{p['slug']}">
+    <h2 id="model3d-{p['slug']}">{e(h)}</h2>
+    <p>{e(lead)}</p>
+    <div class="model3d__folder">
+      <p class="model3d__tab" aria-hidden="true">{e(tab)}</p>
+      <div class="model3d__viewer" data-model3d="{prefix}montaje/montaje-3d.js" data-lang="{lang}" data-error="{e(err)}">
+        <p class="model3d__wait">{e(wait)}</p>
+      </div>
+    </div>
+  </section>
+  '''
     main = f'''
 <article class="project">
   <p class="crumb"><a href="{home_href}#cases">{e(t['back'])}</a></p>
@@ -290,13 +307,13 @@ def project_page(p, lang):
       <dl>{facts}<div><dt>{'Year' if lang == 'en' else 'Año'}</dt><dd>{p['year']}</dd></div></dl>
     </aside>
   </div>
-  {gallery}
+  {model}{gallery}
   <nav class="next" aria-label="{e(t['next'])}">
     {trail()}<a href="{nxt['slug']}.html"><span>{e(t['next'])}</span> {e(nxt['title'])}</a>
   </nav>
 </article>'''
     other = f'../../projects/{p["slug"]}.html' if lang == 'es' else f'../es/projects/{p["slug"]}.html'
-    return page(lang, f'{p["title"]} · ducktectif', tp['summary'], f'projects/{p["slug"]}.html', main, prefix, other)
+    return page(lang, f'{p["title"]} · ducktectif', tp['summary'], f'projects/{p["slug"]}.html', main, prefix, other, head)
 
 
 def main():
@@ -309,6 +326,10 @@ def main():
     for name in ('style.css', 'site.js'):
         (DOCS / name).write_text((ROOT / 'src' / name).read_text(encoding='utf-8'), encoding='utf-8')
     (DOCS / '.nojekyll').write_text('')
+    # visor 3D del montaje del tamagotchi: modulo ya compilado en src/montaje/ (ver content.py, 'model3d')
+    shutil.rmtree(DOCS / 'montaje', ignore_errors=True)
+    if (ROOT / 'src' / 'montaje').is_dir():
+        shutil.copytree(ROOT / 'src' / 'montaje', DOCS / 'montaje')
     # verificacion de Google Search Console: no borrar o se pierde la propiedad
     (DOCS / 'google23688cb4de7e7127.html').write_text('google-site-verification: google23688cb4de7e7127.html')
     urls = ['/', '/es/'] + [f'/projects/{p["slug"]}.html' for p in PROJECTS] + [f'/es/projects/{p["slug"]}.html' for p in PROJECTS]

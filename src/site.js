@@ -193,3 +193,28 @@ function smooth(pts) {
   addEventListener('load', draw);
   addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 120); });
 })();
+
+// ---- Visor 3D del montaje (pagina del tamagotchi): el modulo y las mallas pesan algo menos de 1 MB,
+// asi que solo se descargan cuando la seccion se acerca a la pantalla.
+(function () {
+  var box = document.querySelector('[data-model3d]');
+  if (!box) return;
+  var started = false;
+  function load() {
+    if (started) return;
+    started = true;
+    // import() de un script clasico resuelve contra site.js: se pasa la direccion ya completa
+    var url = new URL(box.dataset.model3d, document.baseURI).href;
+    import(url).then(function (m) {
+      m.montar(box, { idioma: box.dataset.lang });
+    }).catch(function () {
+      var wait = box.querySelector('.model3d__wait');
+      if (wait) wait.textContent = box.dataset.error;
+    });
+  }
+  if (!('IntersectionObserver' in window)) return load();
+  var io = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) { io.disconnect(); load(); }
+  }, { rootMargin: '600px 0px' });
+  io.observe(box);
+})();

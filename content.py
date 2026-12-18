@@ -155,6 +155,18 @@ PROJECTS = [
             ('tamagotchi/pesca.png', 'Ice fishing', 'Pesca en el hielo'),
             ('tamagotchi/mates.png', 'Telecom maths quiz', 'Mates de teleco'),
         ],
+        # visor 3D del montaje: lo genera animacion-montaje/ en el repositorio del tamagotchi (npm run web)
+        # y build.py copia src/montaje/ a docs/montaje/. (titulo, entradilla, pestana de la carpeta, cargando, error)
+        'model3d': {
+            'en': ('How it goes together',
+                   'The real case from Fusion and the electronics at their measured sizes, assembled step by step. Click any part to see what it does and which ESP32 pins it uses.',
+                   '3D reconstruction', 'Loading the 3D model…',
+                   'The 3D model could not be loaded. Reload the page to try again.'),
+            'es': ('Cómo se monta',
+                   'La carcasa real de Fusion y la electrónica con sus medidas, montadas paso a paso. Pulsa cualquier pieza para ver qué hace y a qué pines del ESP32 va.',
+                   'Reconstrucción en 3D', 'Cargando el modelo 3D…',
+                   'No se ha podido cargar el modelo 3D. Recarga la página para volver a intentarlo.'),
+        },
         'en': {
             'summary': 'A duck tamagotchi I designed, soldered, programmed and 3D printed from scratch, as a present for a friend leaving on Erasmus.',
             'card': 'An ESP32 with a colour screen inside a 3D printed egg: ten minigames, a chess engine that runs on the board and updates over WiFi.',
