@@ -15,7 +15,7 @@ TESTER_GROUPS = {
     'duckpad': 'https://groups.google.com/g/duckpad-testers',
 }
 # Formulario del buzon de pistas (opiniones, ideas y fallos). Mismo truco: PENDIENTE = boton "Pronto".
-TIPS_FORM = 'PENDIENTE_URL_FORMULARIO'
+TIPS_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfmpzJFJBTSO6Q-pgQAmvssq6LlivC8PLqnM-qeLZ0AyvnI4w/viewform'
 
 UI = {
     'en': {
