@@ -72,7 +72,8 @@ def links_html(p, lang, cls='links', extra=()):
         return ''
     out = []
     for url, label, primary in items:
-        c = 'btn btn--primary' if primary else 'btn'
+        # primary=True: boton principal; 'wanted': el amarillo del pato, solo para apuntarse como tester
+        c = 'btn btn--wanted' if primary == 'wanted' else 'btn btn--primary' if primary else 'btn'
         out.append(f'<a class="{c}" href="{e(url)}">{e(label[lang])}</a>')
     return f'<p class="{cls}">' + ''.join(out) + '</p>'
 
@@ -230,7 +231,14 @@ def home(lang):
   <div class="rows">{''.join(rows)}</div>
   <div class="open">
     <h3 class="group">{e(t['open'])}</h3>
-    <p class="open__intro">{e(t['open_intro'])} {e(t['open_testers'])} <a href="testers.html">{e(t['testers_link'])}</a>.</p>
+    <p class="open__intro">{e(t['open_intro'])}</p>
+    <div class="wanted">
+      <div>
+        <p class="wanted__title">{e(t['wanted_title'])}</p>
+        <p>{e(t['open_testers'])}</p>
+      </div>
+      <a class="btn btn--wanted" href="testers.html">{e(t['testers_btn'])}</a>
+    </div>
     <div class="board"><svg class="threads" aria-hidden="true"></svg>{board}</div>
   </div>
 </section>
@@ -257,7 +265,7 @@ def project_page(p, lang):
     nxt = PROJECTS[(i + 1) % len(PROJECTS)]
     home_href = '../index.html'
     # las apps que buscan testers enlazan a la pagina de inscripcion
-    tester_link = [('../testers.html', {lang: t['testers_btn']}, True)] if p['slug'] in TESTER_GROUPS else []
+    tester_link = [('../testers.html', {lang: t['testers_btn']}, 'wanted')] if p['slug'] in TESTER_GROUPS else []
     hero = ''
     if p['hero']:
         hero = f'<figure class="hero">{img_tag(p["hero"], "", prefix, eager=True)}</figure>'

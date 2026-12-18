@@ -297,6 +297,26 @@ section[id] { scroll-margin-top: 72px; }
 .steps { padding-left: 1.4em; }
 .steps li { margin-bottom: 10px; padding-left: 4px; }
 .steps li::marker { font-family: Fredoka, sans-serif; color: #8C2730; }
+/* Se buscan testigos: el unico sitio de la web con el amarillo del pato de fondo, para que
+   apuntarse como tester sea lo primero que se ve en los casos abiertos. Colores fijos en los dos temas. */
+.wanted {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px;
+  margin: 8px 0 32px; padding: 20px 24px; background: #FFD52E; color: #2B1608;
+  border: 2px solid #2B1608; border-radius: 10px; box-shadow: 0 4px 0 #2B1608;
+}
+.wanted p { margin: 0; }
+.wanted__title { font-family: Fredoka, sans-serif; font-size: clamp(24px, 3vw, 30px); line-height: 1.15; margin-bottom: 4px !important; }
+.btn--wanted {
+  background: #FFD52E; color: #2B1608; border-color: #2B1608; box-shadow: 0 3px 0 #2B1608;
+  font-size: 17px; padding: 10px 20px;
+}
+.btn--wanted:hover { background: #FFE57A; }
+.btn--wanted:active { transform: translateY(2px); box-shadow: 0 1px 0 #2B1608; }
+/* dentro del cartel amarillo el boton va en tinta para destacar sobre el fondo */
+.wanted .btn--wanted { background: #2B1608; color: #FFD52E; box-shadow: none; }
+.wanted .btn--wanted:hover { background: #4A2A14; }
+.wanted :focus-visible { outline-color: #2B1608; }
+
 /* el chiste del titulo, mas pequeno y en el color suave para que no compita con el titular */
 .h1__aside { display: block; margin-top: 8px; font-family: Nunito, sans-serif; font-weight: 700; font-size: clamp(17px, 2vw, 21px); color: var(--soft); }
 

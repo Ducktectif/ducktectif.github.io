@@ -53,7 +53,8 @@ UI = {
         'footer': 'Made by ducktectif. The code of this site is on',
         'full_image': 'Open the full-size image',
         'no_images': 'No screenshots yet.',
-        'open_testers': 'Got an Android phone? You can try them before they come out:',
+        'open_testers': 'Got an Android phone? Try Kamo and DuckPad before they come out on Google Play.',
+        'wanted_title': 'Witnesses wanted',
         'testers_link': 'sign up as a tester', 'testers_btn': 'Sign up as a tester',
         'testers': {
             'title': 'Witnesses wanted: test Kamo and DuckPad · ducktectif',
@@ -134,7 +135,8 @@ UI = {
         'footer': 'Hecho por ducktectif. El código de esta web está en',
         'full_image': 'Abrir la imagen a tamaño completo',
         'no_images': 'Todavía no hay capturas.',
-        'open_testers': '¿Tienes Android? Puedes probarlos antes de que salgan:',
+        'open_testers': '¿Tienes Android? Prueba Kamo y DuckPad antes de que salgan en Google Play.',
+        'wanted_title': 'Se buscan testigos',
         'testers_link': 'apúntate como tester', 'testers_btn': 'Apuntarme como tester',
         'testers': {
             'title': 'Se buscan testigos: prueba Kamo y DuckPad · ducktectif',
