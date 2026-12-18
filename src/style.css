@@ -297,6 +297,36 @@ section[id] { scroll-margin-top: 72px; }
 .steps { padding-left: 1.4em; }
 .steps li { margin-bottom: 10px; padding-left: 4px; }
 .steps li::marker { font-family: Fredoka, sans-serif; color: #8C2730; }
+/* el chiste del titulo, mas pequeno y en el color suave para que no compita con el titular */
+.h1__aside { display: block; margin-top: 8px; font-family: Nunito, sans-serif; font-weight: 700; font-size: clamp(17px, 2vw, 21px); color: var(--soft); }
+
+/* Preguntas al detective: details nativo, que ya se abre con teclado y lector de pantalla */
+.faq { margin-top: 64px; max-width: 760px; }
+.faq h2 { font-size: clamp(28px, 3.6vw, 36px); margin-bottom: 18px; }
+.faq details { border-bottom: 2px solid var(--line); }
+.faq details:first-of-type { border-top: 2px solid var(--line); }
+.faq summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 52px; padding: 10px 4px; cursor: pointer; list-style: none;
+  font-family: Fredoka, sans-serif; font-size: 19px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+/* un + que gira a x al abrir: dice que se despliega sin anadir iconos */
+.faq summary::after { content: "+"; flex: none; font-size: 26px; line-height: 1; color: var(--link); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:hover { color: var(--link); }
+.faq details p { padding: 0 4px 14px; }
+@media (prefers-reduced-motion: no-preference) { .faq summary::after { transition: transform .15s; } }
+
+/* Buzon de pistas: una caja de papel con la ranura arriba, donde se echan las pistas */
+.tips { padding-bottom: 72px; }
+.tipbox { position: relative; max-width: 760px; background: var(--folder); border: 2px solid var(--ink); border-radius: 10px; padding: 40px 32px 24px; }
+.tipbox__slot { position: absolute; top: 14px; left: 32px; width: 96px; height: 8px; border-radius: 4px; background: var(--ink); }
+.tipbox h2 { font-size: clamp(28px, 3.6vw, 36px); margin-bottom: 10px; }
+.tipbox__note { color: var(--soft); font-size: 15px; }
+.tipbox .links { align-items: center; gap: 8px 14px; margin-top: 8px; }
+.testers + .tips { padding-top: 0; }
+
 /* la ficha es siempre papel claro: sus enlaces no usan el amarillo del tema oscuro */
 .indexcard a { color: #8C2730; }
 
@@ -351,6 +381,10 @@ section[id] { scroll-margin-top: 72px; }
   .gallery__grid { grid-template-columns: 1fr; }
   .testers__apps { grid-template-columns: 1fr; gap: 56px; margin-top: 48px; }
   .testers__how { margin-top: 48px; }
+  .faq { margin-top: 48px; }
+  .faq summary { font-size: 17px; }
+  .tipbox { padding: 36px 18px 18px; }
+  .tipbox__slot { left: 18px; }
   .testers .project__head h1 .trail { display: flex; width: max-content; margin: 0 0 10px; }
 }
 @media (prefers-reduced-motion: no-preference) {

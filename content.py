@@ -14,6 +14,8 @@ TESTER_GROUPS = {
     'kamo': 'PENDIENTE_URL_GRUPO_KAMO',
     'duckpad': 'PENDIENTE_URL_GRUPO_DUCKPAD',
 }
+# Formulario del buzon de pistas (opiniones, ideas y fallos). Mismo truco: PENDIENTE = boton "Pronto".
+TIPS_FORM = 'PENDIENTE_URL_FORMULARIO'
 
 UI = {
     'en': {
@@ -54,9 +56,9 @@ UI = {
         'open_testers': 'Got an Android phone? You can try them before they come out:',
         'testers_link': 'sign up as a tester', 'testers_btn': 'Sign up as a tester',
         'testers': {
-            'title': 'Testers wanted for Kamo and DuckPad · ducktectif',
+            'title': 'Witnesses wanted: test Kamo and DuckPad · ducktectif',
             'description': 'Sign up to try Kamo and DuckPad, two Android apps by ducktectif, before they come out on Google Play.',
-            'h1': 'Testers wanted',
+            'h1': 'Witnesses wanted', 'h1_aside': '(testers, really)',
             'lead': 'Kamo and DuckPad are my two open cases: Android apps that already work and that I want to publish on Google Play. Before that, Google asks for at least 12 people to test each one for 14 days in a row. If you have an Android phone, you can be one of them.',
             'groups_note': 'There is one group per app. Join the one you want to try, or both.',
             'join': 'Join the testers group', 'join_aria': 'Join the {app} testers group',
@@ -77,6 +79,23 @@ UI = {
                 ('Your email', 'Only Google Play and I see it. Other testers cannot see who is in the group.'),
                 ('Leaving', 'Any time, from the group page.'),
             ],
+            'faq_title': 'Questions for the detective',
+            'faq': [
+                ('Does it cost anything?', 'No. Neither the test nor the test versions.'),
+                ('Do I need a Gmail address?', 'You need a Google account. It can be Gmail or another email registered with Google, but it has to be the same account you use for Google Play on your phone.'),
+                ('What if the app crashes?', 'That is what the test is for. Tell me what you were doing when it happened; that is usually enough for me to reproduce it.'),
+                ('What if I leave before the 14 days?', 'You can, no problem. You just will not count towards the 12 people Google asks for, so if you can, stay until then.'),
+                ('How many emails will I get?', 'One when the test opens, and one for each new version worth trying. No advertising.'),
+                ('Does DuckPad work with Mac, Linux or consoles?', 'I have only tested it with Windows 10 and 11, which is what it is made for. If you try it somewhere else, I would like to know what happens.'),
+                ('What happens when the app comes out on Google Play?', 'You keep the app and keep getting updates. If you prefer the public version, leave the testing programme from the app\'s Google Play page.'),
+                ('Can I bring someone else?', 'Yes: send them this page. Everyone joins with their own account.'),
+            ],
+        },
+        'tips': {
+            'title': 'Tip line',
+            'lead': 'Tried something of mine and have an opinion, an idea or a bug to report? Leave it here. It is a short form, for any project, and you do not need to have signed up as a tester.',
+            'note': 'I read everything. Nothing gets published without your permission.',
+            'btn': 'Leave a tip', 'soon': 'Soon', 'soon_note': 'The form is not open yet.',
         },
     },
     'es': {
@@ -117,9 +136,9 @@ UI = {
         'open_testers': '¿Tienes Android? Puedes probarlos antes de que salgan:',
         'testers_link': 'apúntate como tester', 'testers_btn': 'Apuntarme como tester',
         'testers': {
-            'title': 'Testers para Kamo y DuckPad · ducktectif',
+            'title': 'Se buscan testigos: prueba Kamo y DuckPad · ducktectif',
             'description': 'Apúntate para probar Kamo y DuckPad, dos apps de Android de ducktectif, antes de que salgan en Google Play.',
-            'h1': 'Se buscan testers',
+            'h1': 'Se buscan testigos', 'h1_aside': '(bueno, testers)',
             'lead': 'Kamo y DuckPad son mis dos casos abiertos: apps de Android que ya funcionan y que quiero publicar en Google Play. Antes, Google pide que al menos 12 personas prueben cada una durante 14 días seguidos. Si tienes un Android, puedes ser una de ellas.',
             'groups_note': 'Hay un grupo por app. Únete al de la que quieras probar, o a los dos.',
             'join': 'Unirme al grupo de testers', 'join_aria': 'Unirme al grupo de testers de {app}',
@@ -140,6 +159,23 @@ UI = {
                 ('Tu correo', 'Solo lo vemos Google Play y yo. Los demás testers no ven quién está en el grupo.'),
                 ('Salirte', 'Cuando quieras, desde la página del grupo.'),
             ],
+            'faq_title': 'Preguntas al detective',
+            'faq': [
+                ('¿Cuesta algo?', 'No. Ni el test ni las versiones de prueba.'),
+                ('¿Necesito una cuenta de Gmail?', 'Necesitas una cuenta de Google. Puede ser de Gmail o de otro correo dado de alta en Google, pero tiene que ser la misma con la que usas Google Play en el móvil.'),
+                ('¿Y si la app falla?', 'Para eso es el test. Cuéntame qué estabas haciendo cuando pasó; con eso normalmente puedo repetirlo.'),
+                ('¿Y si me salgo antes de los 14 días?', 'Puedes, sin problema. Solo que entonces no cuentas para las 12 personas que pide Google, así que, si puedes, aguanta hasta entonces.'),
+                ('¿Cuántos correos me van a llegar?', 'Uno cuando abra el test y otro con cada versión nueva que merezca probarse. Nada de publicidad.'),
+                ('¿DuckPad funciona con Mac, Linux o consolas?', 'Solo la he probado con Windows 10 y 11, que es para lo que está hecha. Si la pruebas en otro sitio, me interesa saber qué pasa.'),
+                ('¿Qué pasa cuando salga en Google Play?', 'Te quedas con la app y sigues recibiendo actualizaciones. Si prefieres la versión pública, sal del programa de pruebas desde la ficha de la app en Google Play.'),
+                ('¿Puedo traer a alguien más?', 'Sí: pásale esta página. Cada persona se une con su propia cuenta.'),
+            ],
+        },
+        'tips': {
+            'title': 'Buzón de pistas',
+            'lead': '¿Has probado algo mío y tienes una opinión, una idea o un fallo que contar? Déjalo aquí. Es un formulario corto, vale para cualquier proyecto y no hace falta estar apuntado como tester.',
+            'note': 'Lo leo todo. No se publica nada sin tu permiso.',
+            'btn': 'Dejar una pista', 'soon': 'Pronto', 'soon_note': 'El formulario aún no está abierto.',
         },
     },
 }

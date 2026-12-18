@@ -8,7 +8,7 @@ import json
 from html import escape
 from pathlib import Path
 
-from content import CURSEFORGE, GITHUB, KOFI, PROJECTS, SITE, TESTER_GROUPS, UI
+from content import CURSEFORGE, GITHUB, KOFI, PROJECTS, SITE, TESTER_GROUPS, TIPS_FORM, UI
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / 'docs'
@@ -243,7 +243,8 @@ def home(lang):
       <dl class="tools">{tools}</dl>
     </div>
   </div>
-</section>'''
+</section>
+{tips_section(lang)}'''
     other = f'{"../" if lang == "es" else "es/"}index.html'
     return page(lang, t['title'], t['description'], '', main, prefix, other)
 
@@ -308,6 +309,27 @@ def group_url(slug):
     return None if url.startswith('PENDIENTE') else url
 
 
+def tips_section(lang):
+    """Buzon de pistas: enlace al formulario de opiniones, ideas y fallos."""
+    tt = UI[lang]['tips']
+    if TIPS_FORM.startswith('PENDIENTE'):
+        # TODO: el formulario aun no existe; boton desactivado hasta poner su URL en TIPS_FORM (content.py)
+        btn = (f'<button class="btn btn--soon" type="button" disabled>{e(tt["soon"])}</button>'
+               f'<span class="tester__soon">{e(tt["soon_note"])}</span>')
+    else:
+        btn = f'<a class="btn btn--primary" href="{e(TIPS_FORM)}">{e(tt["btn"])}</a>'
+    return f'''
+<section id="tips" class="section tips" aria-labelledby="tips-title">
+  <div class="tipbox">
+    <span class="tipbox__slot" aria-hidden="true"></span>
+    <h2 id="tips-title">{e(tt['title'])}</h2>
+    <p>{e(tt['lead'])}</p>
+    <p class="tipbox__note">{e(tt['note'])}</p>
+    <p class="links">{btn}</p>
+  </div>
+</section>'''
+
+
 def testers_page(lang):
     t = UI[lang]
     tt = t['testers']
@@ -341,11 +363,12 @@ def testers_page(lang):
 </section>''')
     steps = ''.join(f'<li>{e(x)}</li>' for x in tt['steps'])
     facts = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in tt['facts'])
+    faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in tt['faq'])
     main = f'''
 <article class="project testers">
   <p class="crumb"><a href="index.html#cases">{e(t['back'])}</a></p>
   <header class="project__head">
-    <h1>{trail()}{e(tt['h1'])}</h1>
+    <h1>{trail()}{e(tt['h1'])} <span class="h1__aside">{e(tt['h1_aside'])}</span></h1>
     <p class="case__lead">{e(tt['lead'])}</p>
     <p>{e(tt['groups_note'])}</p>
   </header>
@@ -360,7 +383,12 @@ def testers_page(lang):
       <dl class="tools">{facts}</dl>
     </div>
   </section>
-</article>'''
+  <section class="faq" aria-labelledby="t-faq">
+    <h2 id="t-faq">{trail()}{e(tt['faq_title'])}</h2>
+    {faq}
+  </section>
+</article>
+{tips_section(lang)}'''
     other = '../testers.html' if lang == 'es' else 'es/testers.html'
     return page(lang, tt['title'], tt['description'], 'testers.html', main, prefix, other)
 
