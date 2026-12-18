@@ -16,7 +16,7 @@ DOCS = ROOT / 'docs'
 SIZES = json.loads((ROOT / 'tools' / 'sizes.json').read_text())
 REPO = 'https://github.com/Ducktectif/ducktectif.github.io'
 # fotos sin fondo, que se ensenan enteras sobre el color de carpeta
-CUTOUTS = {'tamagotchi/pato'}
+CUTOUTS = {'tamagotchi/pato', 'tamagotchi/render'}
 
 # Huella de pato en pixel art (7x7), el motivo de la web: el detective sigue el rastro.
 # huella de pato: tres dedos separados que salen del talon y la membrana, mas clara, entre ellos

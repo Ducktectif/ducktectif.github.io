@@ -103,14 +103,6 @@
   760,
   612
  ],
- "tamagotchi/carcasa.webp": [
-  630,
-  790
- ],
- "tamagotchi/carcasa-sm.webp": [
-  630,
-  790
- ],
  "tamagotchi/casa.png": [
   480,
   640
@@ -210,5 +202,13 @@
  "avatar-sm.png": [
   96,
   96
+ ],
+ "tamagotchi/render.webp": [
+  1108,
+  1613
+ ],
+ "tamagotchi/render-sm.webp": [
+  760,
+  1106
  ]
 }

@@ -28,7 +28,8 @@ IMAGES = [
     ('ducktape', 'icon.png', 'icon', 'icono'),
     ('tamagotchi', 'pato-recorte.png', 'pato', 'recorte'),
     ('tamagotchi', 'foto-montaje.jpg', 'montaje', 'foto'),
-    ('tamagotchi', 'render-patas.jpg', 'carcasa', 'foto'),
+    # render del visor 3D montado y encendido (animacion-montaje/capturas/render-portada.png del repo del tamagotchi)
+    ('tamagotchi', 'render-portada.png', 'render', 'recorte'),
     ('tamagotchi', 'casa.png', 'casa', 'pixel'),
     ('tamagotchi', 'ajedrez.png', 'ajedrez', 'pixel'),
     ('tamagotchi', 'corre.png', 'corre', 'pixel'),

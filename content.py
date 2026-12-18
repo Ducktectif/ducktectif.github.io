@@ -140,14 +140,14 @@ PROJECTS = [
     },
     {
         'slug': 'tamagotchi', 'title': 'Tamagotchi Duck edition', 'status': 'built', 'year': '2026',
-        'image': 'tamagotchi/pato', 'hero': 'tamagotchi/pato',
+        'image': 'tamagotchi/render', 'hero': 'tamagotchi/render',
         'links': [
             ('https://github.com/Ducktectif/Tamagotchi-Duck-edition-firmware',
              {'en': 'Firmware on GitHub', 'es': 'El firmware en GitHub'}, False),
         ],
         'gallery': [
             ('tamagotchi/montaje', 'The two stacked perfboards before going into the case', 'Las dos placas apiladas antes de meterlas en la carcasa'),
-            ('tamagotchi/carcasa', 'Render of the egg-shaped case with its webbed-feet stand', 'Render de la carcasa en forma de huevo con su base de patas'),
+            ('tamagotchi/pato', 'The finished duck, switched on', 'El pato terminado y encendido'),
             ('tamagotchi/casa.png', 'Home screen', 'La casa'),
             ('tamagotchi/ajedrez.png', 'Chess against the built-in engine', 'Ajedrez contra el motor propio'),
             ('tamagotchi/corre.png', 'Corre pato, a runner minigame', 'Corre pato, un minijuego de correr'),
