@@ -96,6 +96,28 @@ Desde la cuenta propietaria del grupo, manda un correo normal a `kamo-testers@go
 
 Para el primer correo, cuando abra el test, el enlace es lo importante: sin aceptar la invitación, Google no cuenta a esa persona entre los 12.
 
+## 4b. Crear el formulario del buzón de pistas
+
+El "Buzón de pistas" (al final de la portada y de la página de testers) abre un Google Form. En https://forms.google.com, con la cuenta de ducktectif, crea un formulario en blanco:
+
+- **Título:** Buzón de pistas de ducktectif / ducktectif's tip line
+- **Preguntas** (pon el texto en los dos idiomas, porque la web también está en inglés):
+  1. Proyecto / Project: desplegable con Kamo, DuckPad, Duckguessr, Tamagotchi, The Dealer's Roulette, DuckTape, La web / The website, Otro / Other. Obligatoria.
+  2. ¿Qué es? / What is it?: opción única con Opinión / Review, Idea, Fallo / Bug. Obligatoria.
+  3. Cuéntamelo / Tell me: párrafo. Obligatoria.
+  4. ¿Puedo publicarlo en la web? / Can I publish it on the site?: Sí, con mi nombre / Yes, with my name · Sí, sin nombre / Yes, anonymously · No. Obligatoria. La web promete que no se publica nada sin permiso; esta pregunta es lo que lo cumple.
+  5. Nombre o apodo / Name or nickname: respuesta corta, opcional.
+  6. Correo, si quieres respuesta / Email, if you want a reply: respuesta corta, opcional.
+- **Configuración → Respuestas:** "Recopilar direcciones de correo" en **No recopilar**, y "Limitar a 1 respuesta" desactivado (si no, obliga a iniciar sesión con Google).
+
+Pulsa **Enviar → icono del enlace → Acortar URL** y pega ese enlace en `content.py`:
+
+```python
+TIPS_FORM = 'https://forms.gle/...'
+```
+
+Luego `python build.py` y commit, como en el paso 2. Las respuestas las ves en la pestaña **Respuestas** del formulario (o en una hoja de cálculo si la vinculas).
+
 ## 5. Publicar la web
 
 Cuando hayas revisado la página (y, si quieres, puesto las direcciones de los grupos), desde la carpeta de la web:
@@ -113,6 +135,19 @@ Este archivo (`TESTERS-PENDIENTE.md`) se subiría también al repo público. Si 
 ```
 git rm TESTERS-PENDIENTE.md
 git commit -m "Quitar notas de testers"
+```
+
+## 6. Anuncio en tu perfil de GitHub
+
+El aviso "Witnesses wanted" para https://github.com/Ducktectif está preparado en una copia local del repo del perfil, `D:\ducktectif\Ducktectif-perfil`, rama `testers`, sin subir. Es un recuadro "Tip" de GitHub justo debajo de los botones de Portfolio, CurseForge y Ko-fi, con enlaces a la página de testers (inglés y español) y al buzón de pistas.
+
+Súbelo **después** de publicar la web (paso 5), o los enlaces darán error 404:
+
+```
+cd D:\ducktectif\Ducktectif-perfil
+git checkout main
+git merge testers
+git push origin main
 ```
 
 ## Decisiones que tomé
