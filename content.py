@@ -11,8 +11,8 @@ SITE = 'https://ducktectif.github.io'
 # Mientras empiecen por PENDIENTE, el boton sale desactivado con el texto "Pronto".
 # Pasos para crearlos en TESTERS-PENDIENTE.md.
 TESTER_GROUPS = {
-    'kamo': 'PENDIENTE_URL_GRUPO_KAMO',
-    'duckpad': 'PENDIENTE_URL_GRUPO_DUCKPAD',
+    'kamo': 'https://groups.google.com/g/kamo-testers',
+    'duckpad': 'https://groups.google.com/g/duckpad-testers',
 }
 # Formulario del buzon de pistas (opiniones, ideas y fallos). Mismo truco: PENDIENTE = boton "Pronto".
 TIPS_FORM = 'PENDIENTE_URL_FORMULARIO'
