@@ -26,7 +26,8 @@ IMAGES = [
     ('duckpad', 'icon-512.png', 'icon', 'icono'),
     ('ducktape', 'app.png', 'app', 'foto'),
     ('ducktape', 'icon.png', 'icon', 'icono'),
-    ('tamagotchi', 'pato-recorte.png', 'pato', 'recorte'),
+    # el Danigotchi terminado sobre la mesa, recortado alrededor de la carcasa
+    ('tamagotchi', 'pato-foto.jpg', 'pato', 'foto'),
     ('tamagotchi', 'foto-montaje.jpg', 'montaje', 'foto'),
     # render del visor 3D montado y encendido (animacion-montaje/capturas/render-portada.png del repo del tamagotchi)
     ('tamagotchi', 'render-portada.png', 'render', 'recorte'),

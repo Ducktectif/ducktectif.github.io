@@ -51,7 +51,6 @@ UI = {
         'back': 'All case files',
         'facts': 'Facts', 'gallery': 'Evidence', 'exhibit': 'Exhibit', 'next': 'Next case',
         'footer': 'Made by ducktectif. The code of this site is on',
-        'full_image': 'Open the full-size image',
         'no_images': 'No screenshots yet.',
         'open_testers': 'Got an Android phone? Try Kamo and DuckPad before they come out on Google Play.',
         'wanted_title': 'Witnesses wanted',
@@ -133,7 +132,6 @@ UI = {
         'back': 'Todos los expedientes',
         'facts': 'Ficha', 'gallery': 'Pruebas', 'exhibit': 'Prueba', 'next': 'Siguiente caso',
         'footer': 'Hecho por ducktectif. El código de esta web está en',
-        'full_image': 'Abrir la imagen a tamaño completo',
         'no_images': 'Todavía no hay capturas.',
         'open_testers': '¿Tienes Android? Prueba Kamo y DuckPad antes de que salgan en Google Play.',
         'wanted_title': 'Se buscan testigos',
@@ -250,7 +248,8 @@ PROJECTS = [
         'gallery': [
             ('tamagotchi/montaje', 'The two stacked perfboards before going into the case', 'Las dos placas apiladas antes de meterlas en la carcasa'),
             ('tamagotchi/pato', 'The finished duck, switched on', 'El pato terminado y encendido'),
-            ('tamagotchi/casa.png', 'Home screen', 'La casa'),
+            # el cuadro del patito de la pared lleva a quackprints/ (oculta: no hay otro enlace)
+            ('tamagotchi/casa.png', 'Home screen', 'La casa', (69, 14.5, 20.5, 12.5, 'quackprints/')),
             ('tamagotchi/ajedrez.png', 'Chess against the built-in engine', 'Ajedrez contra el motor propio'),
             ('tamagotchi/corre.png', 'Corre pato, a runner minigame', 'Corre pato, un minijuego de correr'),
             ('tamagotchi/concierto.png', 'Concierto, a rhythm game played on the buzzer', 'Concierto, un juego de ritmo con el zumbador'),

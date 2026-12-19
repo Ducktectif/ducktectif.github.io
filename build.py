@@ -16,7 +16,7 @@ DOCS = ROOT / 'docs'
 SIZES = json.loads((ROOT / 'tools' / 'sizes.json').read_text())
 REPO = 'https://github.com/Ducktectif/ducktectif.github.io'
 # fotos sin fondo, que se ensenan enteras sobre el color de carpeta
-CUTOUTS = {'tamagotchi/pato', 'tamagotchi/render'}
+CUTOUTS = {'tamagotchi/render'}
 
 # Huella de pato en pixel art (7x7), el motivo de la web: el detective sigue el rastro.
 # huella de pato: tres dedos separados que salen del talon y la membrana, mas clara, entre ellos
@@ -279,11 +279,16 @@ def project_page(p, lang):
     gallery = ''
     if p['gallery']:
         figs = []
-        for n, (key, alt_en, alt_es) in enumerate(p['gallery'], 1):
+        for n, (key, alt_en, alt_es, *egg) in enumerate(p['gallery'], 1):
             alt = alt_en if lang == 'en' else alt_es
-            full = f'{prefix}{img_path(key)}'
-            figs.append(f'<figure><a class="evidence" href="{full}" aria-label="{e(t["full_image"])}: {e(alt)}">'
-                        f'{img_tag(key, alt, prefix, small=True)}</a>'
+            pic = img_tag(key, alt, prefix, small=True)
+            if egg:
+                # puerta escondida: una zona invisible encima de un detalle de la foto (ver content.py)
+                x, y, w, h, dest = egg[0]
+                pic = (f'<span class="egg">{pic}<a class="egg__door" href="{prefix}{dest}" tabindex="-1" aria-hidden="true" '
+                       f'style="left:{x}%;top:{y}%;width:{w}%;height:{h}%"></a></span>')
+            # las fotos no se abren en grande: se ven bien a este tamaño
+            figs.append(f'<figure><div class="evidence">{pic}</div>'
                         f'<figcaption><b>{e(t["exhibit"])} {n}.</b> {e(alt)}</figcaption></figure>')
         gallery = f'<section class="gallery"><h2>{e(t["gallery"])}</h2><div class="gallery__grid">{"".join(figs)}</div></section>'
     model, head = '', ''

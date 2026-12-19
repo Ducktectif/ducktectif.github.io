@@ -284,6 +284,8 @@ section[id] { scroll-margin-top: 72px; }
 .gallery__grid { padding-top: 12px; row-gap: 32px; }
 .gallery img.pixel { max-height: 360px; width: auto; margin: 0 auto; }
 .gallery figcaption { font-size: 15px; color: var(--soft); margin-top: 10px; }
+.gallery .egg { position: relative; display: block; width: fit-content; margin: 0 auto; }
+.egg__door { position: absolute; }
 .gallery figcaption b { color: var(--ink); }
 .next { margin-top: 56px; padding-top: 24px; border-top: 2px solid var(--line); display: flex; align-items: center; flex-wrap: wrap; }
 .next a { font-family: Fredoka, sans-serif; font-size: 26px; color: var(--ink); display: inline-flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; min-height: 44px; }
