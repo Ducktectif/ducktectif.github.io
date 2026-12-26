@@ -440,6 +440,8 @@ def main():
         shutil.copytree(ROOT / 'src' / 'montaje', DOCS / 'montaje')
     # verificacion de Google Search Console: no borrar o se pierde la propiedad
     (DOCS / 'google23688cb4de7e7127.html').write_text('google-site-verification: google23688cb4de7e7127.html')
+    # clave publica de IndexNow: Bing la lee para aceptar los avisos de paginas nuevas
+    (DOCS / '3c85fc16312dd2f58e9903f5c841a142.txt').write_text('3c85fc16312dd2f58e9903f5c841a142')
     urls = ['/', '/es/', '/testers.html', '/es/testers.html'] + [f'/projects/{p["slug"]}.html' for p in PROJECTS] + [f'/es/projects/{p["slug"]}.html' for p in PROJECTS]
     (DOCS / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
