@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / 'docs'
 SIZES = json.loads((ROOT / 'tools' / 'sizes.json').read_text())
 REPO = 'https://github.com/Ducktectif/ducktectif.github.io'
+# docs/quackprints/ no lleva contador: su aviso de privacidad dice que no hay estadisticas
+STATS = 'https://ducktectif.goatcounter.com'
 # fotos sin fondo, que se ensenan enteras sobre el color de carpeta
 CUTOUTS = {'tamagotchi/render'}
 
@@ -105,6 +107,7 @@ def page(lang, title, description, path, main, prefix, other_href, head=''):
 <link rel="stylesheet" href="{prefix}style.css">{head}
 <script>document.documentElement.classList.add('js');try{{var s=localStorage.getItem('theme');if(s)document.documentElement.dataset.theme=s}}catch(e){{}}</script>
 <script src="{prefix}site.js" defer></script>
+<script data-goatcounter="{STATS}/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 {SPRITE}
@@ -125,6 +128,7 @@ def page(lang, title, description, path, main, prefix, other_href, head=''):
 </main>
 <footer class="foot-note">
   <p>{e(t['footer'])} <a href="{REPO}">GitHub</a>. <a href="{KOFI}">Ko-fi</a></p>
+  <p>{e(t['stats'])} <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>.</p>
 </footer>
 </body>
 </html>
