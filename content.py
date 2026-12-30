@@ -10,9 +10,10 @@ SITE = 'https://ducktectif.github.io'
 # Enlaces de invitacion de los Google Groups de testers (uno por app).
 # Mientras empiecen por PENDIENTE, el boton sale desactivado con el texto "Pronto".
 # Pasos para crearlos en TESTERS-PENDIENTE.md.
+# Con /about: la pagina del grupo a secas le ensena "No tienes permiso" a quien no ha iniciado sesion.
 TESTER_GROUPS = {
-    'kamo': 'https://groups.google.com/g/kamo-testers',
-    'duckpad': 'https://groups.google.com/g/duckpad-testers',
+    'kamo': 'https://groups.google.com/g/kamo-testers/about',
+    'duckpad': 'https://groups.google.com/g/duckpad-testers/about',
 }
 # Formulario del buzon de pistas (opiniones, ideas y fallos). Mismo truco: PENDIENTE = boton "Pronto".
 TIPS_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfmpzJFJBTSO6Q-pgQAmvssq6LlivC8PLqnM-qeLZ0AyvnI4w/viewform'
@@ -62,6 +63,7 @@ UI = {
             'h1': 'Witnesses wanted', 'h1_aside': '(testers, really)',
             'lead': 'Kamo and DuckPad are my two open cases: Android apps that already work and that I want to publish on Google Play. Before that, Google asks for at least 12 people to test each one for 14 days in a row. I am gathering those people now: as soon as a group has enough people, I open the test for that app.',
             'groups_note': 'There is one group per app. Join the one you want to try, or both.',
+            'signin': 'Opens in Google Groups. Sign in there and press Join group.',
             'join': 'Join the testers group', 'join_aria': 'Join the {app} testers group',
             'soon': 'Soon', 'soon_note': 'This group is not open yet.',
             'needs': 'You need',
@@ -144,6 +146,7 @@ UI = {
             'h1': 'Se buscan testigos', 'h1_aside': '(bueno, testers)',
             'lead': 'Kamo y DuckPad son mis dos casos abiertos: apps de Android que ya funcionan y que quiero publicar en Google Play. Antes, Google pide que al menos 12 personas prueben cada una durante 14 días seguidos. Estoy reuniendo a esas personas: en cuanto un grupo tenga gente suficiente, abro el test de esa app.',
             'groups_note': 'Hay un grupo por app. Únete al de la que quieras probar, o a los dos.',
+            'signin': 'Se abre en Google Groups. Inicia sesión allí y pulsa Unirse al grupo.',
             'join': 'Unirme al grupo de testers', 'join_aria': 'Unirme al grupo de testers de {app}',
             'soon': 'Pronto', 'soon_note': 'Este grupo aún no está abierto.',
             'needs': 'Necesitas',

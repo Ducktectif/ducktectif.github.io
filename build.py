@@ -381,7 +381,8 @@ def testers_page(lang):
         url = group_url(p['slug'])
         if url:
             join = (f'<p class="links"><a class="btn btn--primary" href="{e(url)}" '
-                    f'aria-label="{e(tt["join_aria"].format(app=p["title"]))}">{e(tt["join"])}</a></p>')
+                    f'aria-label="{e(tt["join_aria"].format(app=p["title"]))}">{e(tt["join"])}</a>'
+                    f'<span class="tester__soon">{e(tt["signin"])}</span></p>')
         else:
             # TODO: el grupo aun no existe; boton desactivado hasta poner su URL en TESTER_GROUPS (content.py)
             join = (f'<p class="links"><button class="btn btn--soon" type="button" disabled>{e(tt["soon"])}</button>'
